@@ -1,0 +1,4125 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة المدرسية الفيزياء اول متوسط</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+        body {
+            font-family: 'Tajawal', sans-serif;
+            direction: rtl;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+            transition: all 0.5s ease-in-out;
+            background-color: #161b22;
+        }
+        .stage-silver {
+            background-color: #c0c0c0;
+            color: #000;
+        }
+        .stage-silver .btn-option, .stage-silver .timer {
+            background-color: #e0e0e0;
+            color: #000;
+        }
+        .stage-gold {
+            background-color: #ffd700;
+            color: #000;
+        }
+        .stage-gold .btn-option, .stage-gold .timer {
+            background-color: #ffe87c;
+            color: #000;
+        }
+        .stage-diamond {
+            background-color: #b9f2ff;
+            color: #000;
+        }
+        .stage-diamond .btn-option, .stage-diamond .timer {
+            background-color: #e0faff;
+            color: #000;
+        }
+        .btn-start, .btn-restart, .btn-back, .btn-undo {
+            padding: 1rem 2.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            background-color: #238636;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .btn-start:disabled, .btn-undo:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .btn-start:hover:not(:disabled), .btn-restart:hover, .btn-back:hover, .btn-undo:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .btn-option {
+            width: 100%;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 0.75rem;
+            border: 2px solid #555;
+            text-align: right;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
+            background-color: #21262d;
+            color: #c9d1d9;
+        }
+        .btn-option:hover {
+            transform: translateY(-2px);
+            border-color: #8b949e;
+        }
+        .correct {
+            background-color: #238636 !important;
+            color: #fff !important;
+        }
+        .incorrect {
+            background-color: #da3633 !important;
+            color: #fff !important;
+        }
+        .timer {
+            font-size: 2rem;
+            font-weight: bold;
+            background-color: #21262d;
+            color: #c9d1d9;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+            transition: background-color 0.5s;
+        }
+        .stage-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .question-text {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+        .info-item {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .sound-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: #21262d;
+            border: 2px solid #30363d;
+            color: #c9d1d9;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .json-input-container {
+            margin-top: 1.5rem;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            background-color: #21262d;
+        }
+        .json-input-container label {
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 20;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+        }
+        .modal-content {
+            background-color: #161b22;
+            margin: 15% auto;
+            padding: 2rem;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            border-radius: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-btn:hover, .close-btn:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+        .chapter-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #000;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .chapter-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+        .chapter-card-1 { background-color: #fca5a5; }
+        .chapter-card-2 { background-color: #fed7aa; }
+        .chapter-card-3 { background-color: #fde68a; }
+        .chapter-card-4 { background-color: #d9f99d; }
+        .chapter-card-5 { background-color: #a7f3d0; }
+        .chapter-card-6 { background-color: #bae6fd; }
+        .chapter-card-7 { background-color: #bfdbfe; }
+        .chapter-card-8 { background-color: #c4b5fd; }
+        .chapter-card-9 { background-color: #e9d5ff; }
+        .chapter-card-10 { background-color: #fbcfe8; }
+        .intro-text-silver {
+            color: #d1d5db;
+            font-weight: normal;
+        }
+        .intro-desc-silver {
+            color: #fcd34d;
+            font-weight: 700;
+        }
+        .puzzle-container {
+            background-color: #1f2937;
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+        .puzzle-question {
+            background-color: #374151;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .puzzle-answer-box {
+            height: 4rem;
+            font-size: 1.5rem;
+            background-color: #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            text-align: right;
+            color: #000000;
+            outline: none;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+        .puzzle-answer-box:focus {
+            border-color: #4299e1;
+        }
+        .check-btn {
+            background-color: #f6ad55;
+            color: #fff;
+            font-weight: bold;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s;
+        }
+        .check-btn:hover {
+            background-color: #dd6b20;
+        }
+        .status-box {
+            background-color: #90cdf4;
+            color: #2d3748;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        .letter-btn {
+            background-color: #4ade80;
+            color: #000;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            transition: transform 0.1s, opacity 0.5s;
+            min-width: 60px;
+        }
+        .letter-btn:hover {
+            transform: scale(1.05);
+        }
+        .letter-btn.used {
+            opacity: 0.0;
+            pointer-events: none;
+        }
+        .segments-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 1.5rem;
+            width: 100%;
+        }
+        .space-btn {
+            background-color: #a0aec0;
+            color: #000;
+            font-weight: bold;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            transition: background-color 0.2s;
+        }
+        .space-btn:hover {
+            background-color: #718096;
+        }
+        .millionaire-container {
+            background: linear-gradient(to bottom, #001f3f, #000d1a);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 0 20px rgba(0, 128, 255, 0.5);
+            width: 100%;
+            text-align: center;
+        }
+        .millionaire-question-box {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 2px solid #fff;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        .millionaire-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .millionaire-option-btn {
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 2px solid #fff;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-size: 1.2rem;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .millionaire-option-btn:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        .millionaire-options.correct { background-color: #238636; border-color: #238636; }
+        .millionaire-options.incorrect { background-color: #da3633; border-color: #da3633; }
+        .millionaire-options-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+        .millionaire-level-list {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            font-family: 'Tajawal', sans-serif;
+            margin-top: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+        .millionaire-level-list li {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            width: 150px;
+            text-align: right;
+        }
+        .millionaire-level-list li.current {
+            background-color: #ffd700;
+            color: #000;
+            font-weight: bold;
+        }
+        .millionaire-help-icon {
+            cursor: pointer;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(0, 0, 0, 0.4);
+            border: 2px solid #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .millionaire-help-icon:hover {
+            transform: scale(1.1);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .millionaire-help-icon.used {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <audio id="sound-correct" src="https://c.top4top.io/m_35291r2sw1.mp3" preload="auto"></audio>
+    <audio id="sound-incorrect" src="https://d.top4top.io/m_3529ezyds2.mp3" preload="auto"></audio>
+    <audio id="sound-transition" src="https://f.top4top.io/m_35293slse1.mp3" preload="auto"></audio>
+    <button id="sound-toggle-btn" class="sound-btn">إيقاف الصوت</button>
+
+    <div id="app" class="container">
+        <!-- Main content will be dynamically generated here -->
+    </div>
+
+    <!-- Modal for messages -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="hideMessageModal()">&times;</span>
+            <p id="modalMessage" class="text-xl"></p>
+        </div>
+    </div>
+    
+    <!-- Modal for surprise content -->
+    <div id="surpriseModal" class="modal">
+        <div class="modal-content text-white">
+            <span class="close-btn" onclick="hideSurpriseModal()">&times;</span>
+            <div id="surpriseContent" class="text-xl text-center"></div>
+        </div>
+    </div>
+
+    <!-- Modal for lifelines -->
+    <div id="lifelineModal" class="modal">
+        <div class="modal-content text-white text-right">
+            <span class="close-btn" onclick="hideLifelineModal()">&times;</span>
+            <h2 id="lifelineTitle" class="text-2xl font-bold mb-4"></h2>
+            <div id="lifelineBody" class="text-lg"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const app = document.getElementById('app');
+            const soundCorrect = document.getElementById('sound-correct');
+            const soundIncorrect = document.getElementById('sound-incorrect');
+            const soundTransition = document.getElementById('sound-transition');
+            const soundToggleBtn = document.getElementById('sound-toggle-btn');
+            const messageModal = document.getElementById('messageModal');
+            const modalMessage = document.getElementById('modalMessage');
+            const surpriseModal = document.getElementById('surpriseModal');
+            const surpriseContentEl = document.getElementById('surpriseContent');
+            const lifelineModal = document.getElementById('lifelineModal');
+            const lifelineTitle = document.getElementById('lifelineTitle');
+            const lifelineBody = document.getElementById('lifelineBody');
+            
+            let soundsEnabled = true;
+            let currentStage = 'silver';
+            let totalScore = 0;
+            let wrongAttempts = 0;
+            let questionsUsed = new Set();
+            let timerInterval;
+            let currentQuestionSet;
+            let encyclopediaQuestions = [];
+            let encyclopediaIndex = 0;
+            let currentTrueFalseQuestions = [];
+            let trueFalseIndex = 0;
+            let trueFalseScore = 0;
+            let puzzleQuestions = [];
+            let puzzleScore = 0;
+            let puzzleAnswers = [];
+            let answeredQuestionIndices = new Set();
+            let currentUsedButtons = [];
+            let puzzleLevel = 1;
+
+            let millionaireQuestions = [];
+            let millionaireQuestionIndex = 0;
+            let millionaireCurrentAmount = 0;
+            let safeAmount = 0;
+            let used5050 = false;
+            let usedCallFriend = false;
+            let usedAudience = false;
+            let isQuestionLocked = false;
+
+            const millionaireAmounts = [
+                "100", "200", "300", "500", "1,000",
+                "2,000", "4,000", "8,000", "16,000", "32,000",
+                "64,000", "125,000", "250,000", "500,000", "1,000,000"
+            ];
+
+            const surpriseContent = [
+                { type: "fact", content: "قلب الروبيان يقع في رأسه." },
+                { type: "joke", content: "لماذا لم يذهب الكرسي إلى المدرسة؟ لأنه كرسي وكسول! 😂" },
+                { type: "image", content: "اكتشف روعة الفضاء، فالمعرفة لا حدود لها.", image: "https://i.ibb.co/6P01J2F/space.png" },
+                { type: "fact", content: "الفيل هو الحيوان الوحيد الذي لا يستطيع القفز." },
+                { type: "joke", content: "ماذا قال البحر عندما رأى البحر الآخر؟ لا شيء، فقط لوّح له بيديه. 👋" },
+                { type: "image", content: "لكل مشكلة حل، كن مبتكراً.", image: "https://i.ibb.co/YyY7y25/problem-solution.png" },
+                { type: "fact", content: "يوجد أكثر من 1,400 نوع من الخفافيش في العالم." },
+                { type: "joke", content: "ماذا تفعل النملة عندما تضعف؟ تأخذ فيتامين نون." },
+                { type: "story", title: "قصة مضحكة", content: "كان الأستاذ يشرح لطلابه كيف أن الوراثة تحدد شكل الإنسان، فقال: 'ألا ترون يا أولاد أنكم تشبهون آباءكم؟' صرخ أحد التلاميذ: 'يا أستاذ، أبي أصلع!' فضحك الجميع." },
+                { type: "story", title: "قصة واقعية", content: "تحدث قصة حقيقية عن عامل نظافة في إحدى الدول الفقيرة، كان يعمل بجد طوال حياته ليدخر المال. في يوم من الأيام، وجد حقيبة مليئة بالذهب والمجوهرات، ولكنه لم يتردد في تسليمها للشرطة. بعدها بفترة، عاد صاحب الحقيبة الغني وشكره وأعطاه مكافأة كبيرة غيرت حياته وحياة عائلته." },
+                { type: "image", content: "ابتسم فالحياة أجمل بابتسامتك.", image: "https://i.ibb.co/3s6xW1T/happy.png" }
+            ];
+            let usedSurpriseContentIndices = new Set();
+
+            const stages = {
+                silver: {
+                    title: "المرحلة الفضية",
+                    points: 50,
+                    time: 30,
+                    questionsCount: 10,
+                    className: 'stage-silver'
+                },
+                gold: {
+                    title: "المرحلة الذهبية",
+                    points: 100,
+                    time: 30,
+                    questionsCount: 10,
+                    className: 'stage-gold'
+                },
+                diamond: {
+                    title: "المرحلة الماسية",
+                    points: 200,
+                    time: 30,
+                    questionsCount: 10,
+                    className: 'stage-diamond'
+                }
+            };
+
+            const chapters = [
+                { id: 1, name: "الفصل الأول", color: "fca5a5" },
+                { id: 2, name: "الفصل الثاني", color: "fed7aa" },
+                { id: 3, name: "الفصل الثالث", color: "fde68a" },
+                { id: 4, name: "الفصل الرابع", color: "d9f99d" },
+                { id: 5, name: "الفصل الخامس", color: "a7f3d0" },
+                
+            ];
+            // بداية الأسئلة الافتراضية
+            const defaultQuestions = [
+                // بداية أسئلة الفصل الأول
+                {
+  "id": 1,
+  "silver": [
+    {
+      "q": "ما هي المادة؟",
+      "options": ["كل شيء له كتلة وحجم", "كل شيء يمكن لمسه", "كل شيء يأخذ حيزاً", "كل شيء مرئي"],
+      "correct": "كل شيء له كتلة وحجم"
+    },
+    {
+      "q": "كم عدد حالات المادة الرئيسية؟",
+      "options": ["2", "3", "4", "5"],
+      "correct": "3"
+    },
+    {
+      "q": "ما هي الحالات الثلاث للمادة؟",
+      "options": ["صلب، سائل، غاز", "صلب، سائل، بلازما", "سائل، غاز، بلورى", "صلب، غاز، نقي"],
+      "correct": "صلب، سائل، غاز"
+    },
+    {
+      "q": "ما الخاصية الفيزيائية للمادة؟",
+      "options": ["خاصية يمكن ملاحظتها دون تغيير هوية المادة", "خاصية تتغير بهوية المادة", "خاصية كيميائية فقط", "خاصية غير قابلة للقياس"],
+      "correct": "خاصية يمكن ملاحظتها دون تغيير هوية المادة"
+    },
+    {
+      "q": "ما هو التغير الفيزيائي؟",
+      "options": ["تغير في الخواص الفيزيائية دون تغيير التركيب", "تغير في هوية المادة", "تغير ينتج مادة جديدة", "تغير كيميائي بحت"],
+      "correct": "تغير في الخواص الفيزيائية دون تغيير التركيب"
+    },
+    {
+      "q": "ما هو التغير الكيميائي؟",
+      "options": ["تغير في تركيب المادة ينتج مادة جديدة", "تغير في الشكل فقط", "تغير في الحجم فقط", "تغير في اللون فقط"],
+      "correct": "تغير في تركيب المادة ينتج مادة جديدة"
+    },
+    {
+      "q": "ماذا يحدث عند تسوس الأسنان؟",
+      "options": ["تغير كيميائي", "تغير فيزيائي", "تغير ميكانيكي", "تغير حراري"],
+      "correct": "تغير كيميائي"
+    },
+    {
+      "q": "ما الخاصية المشتركة بين الحالة الصلبة والسائلة؟",
+      "options": ["لها حجم محدد", "لها شكل محدد", "قابلة للانضغاط", "جزيئاتها متباعدة"],
+      "correct": "لها حجم محدد"
+    },
+    {
+      "q": "ما الخاصية المشتركة بين الحالة السائلة والغازية؟",
+      "options": ["شكلها متغير", "حجمها محدد", "جزيئاتها متماسكة", "قابلة للثني"],
+      "correct": "شكلها متغير"
+    },
+    {
+      "q": "كيف تتحرك جزيئات المادة الصلبة؟",
+      "options": ["حركة اهتزازية موضعية", "حركة انتقالية حرة", "حركة عشوائية سريعة", "بدون حركة"],
+      "correct": "حركة اهتزازية موضعية"
+    },
+    {
+      "q": "ما هي المواد الصلبة البلورية؟",
+      "options": ["مواد ذات جزيئات مرتبة بنمط محدد", "مواد ذات جزيئات عشوائية", "مواد سائلة متجمدة", "مواد غازية مكثفة"],
+      "correct": "مواد ذات جزيئات مرتبة بنمط محدد"
+    },
+    {
+      "q": "ما هي المواد الصلبة غير البلورية؟",
+      "options": ["مواد ذات جزيئات عشوائية الترتيب", "مواد ذات جزيئات منتظمة", "مواد بلورية نقية", "مواد معدنية فقط"],
+      "correct": "مواد ذات جزيئات عشوائية الترتيب"
+    },
+    {
+      "q": "ما الذي يحدد شكل السائل؟",
+      "options": ["الوعاء الذي يوضع فيه", "كتلته", "لونه", "كثافته"],
+      "correct": "الوعاء الذي يوضع فيه"
+    },
+    {
+      "q": "ما هو الشد السطحي؟",
+      "options": ["قوة تؤثر في جزيئات السطح تجعله يتصرف كغشاء", "قوة داخل السائل", "قوة الجاذبية على السائل", "قوة تدفع السائل للأعلى"],
+      "correct": "قوة تؤثر في جزيئات السطح تجعله يتصرف كغشاء"
+    },
+    {
+      "q": "ما هي اللزوجة؟",
+      "options": ["مقاومة السائل للانسياب", "سرعة انسياب السائل", "كثافة السائل", "حجم السائل"],
+      "correct": "مقاومة السائل للانسياب"
+    },
+    {
+      "q": "لماذا لا تنساب بعض السوائل بسهولة؟",
+      "options": ["بسبب لزوجتها العالية", "بسبب كثافتها المنخفضة", "بسبب شفافيتها", "بسبب لونها"],
+      "correct": "بسبب لزوجتها العالية"
+    },
+    {
+      "q": "كيف تتحرك جزيئات الغاز؟",
+      "options": ["بسرعة في جميع الاتجاهات", "ببطء في اتجاه واحد", "اهتزازيا في مكانها", "بدون حركة"],
+      "correct": "بسرعة في جميع الاتجاهات"
+    },
+    {
+      "q": "ما هي البلازما؟",
+      "options": ["حالة مادة ذات جسيمات مشحونة", "حالة صلبة منظمة", "حالة سائلة كثيفة", "حالة غازية باردة"],
+      "correct": "حالة مادة ذات جسيمات مشحونة"
+    },
+    {
+      "q": "ما الذي يحدث للمسافات بين جزيئات الماء عند تحولها من صلب إلى سائل إلى غاز؟",
+      "options": ["تزداد", "تقل", "تبقى نفسها", "تتغير عشوائيا"],
+      "correct": "تزداد"
+    },
+    {
+      "q": "ما هو الحجم؟",
+      "options": ["مقدار الحيز الذي تشغله المادة", "كمية المادة في الجسم", "وزن الجسم", "مساحة سطح الجسم"],
+      "correct": "مقدار الحيز الذي تشغله المادة"
+    },
+    {
+      "q": "ما وحدة قياس حجم المواد الصلبة؟",
+      "options": ["السنتيمتر المكعب", "اللتر", "المليلتر", "الغرام"],
+      "correct": "السنتيمتر المكعب"
+    },
+    {
+      "q": "كم سنتيمتر مكعب في 1 ملليلتر؟",
+      "options": ["1", "10", "100", "1000"],
+      "correct": "1"
+    },
+    {
+      "q": "كيف يقاس حجم الجسم الصلب المنتظم؟",
+      "options": ["باستخدام القوانين الرياضية", "بطريقة إزاحة السائل", "بالميزان", "بالقداحة"],
+      "correct": "باستخدام القوانين الرياضية"
+    },
+    {
+      "q": "ما حجم متوازي المستطيلات؟",
+      "options": ["الطول × العرض × الارتفاع", "الطول + العرض + الارتفاع", "الطول × العرض", "الارتفاع × العرض"],
+      "correct": "الطول × العرض × الارتفاع"
+    },
+    {
+      "q": "كيف يقاس حجم الجسم غير المنتظم؟",
+      "options": ["بطريقة إزاحة السائل", "باستخدام القوانين الرياضية", "بالمسطرة فقط", "بالميزان"],
+      "correct": "بطريقة إزاحة السائل"
+    },
+    {
+      "q": "ما حجم مكعب طول ضلعه 2 سم؟",
+      "options": ["8 سم³", "4 سم³", "6 سم³", "2 سم³"],
+      "correct": "8 سم³"
+    },
+    {
+      "q": "ما الذي يجب التأكد منه عند قياس حجم جسم بطريقة إزاحة السائل؟",
+      "options": ["أن السائل لا يتفاعل مع الجسم", "أن السائل بارد", "أن السائل ملون", "أن السائل حار"],
+      "correct": "أن السائل لا يتفاعل مع الجسم"
+    },
+    {
+      "q": "بماذا يتميز الغاز؟",
+      "options": ["شكله وحجمه متغيران", "شكله ثابت وحجمه متغير", "شكله متغير وحجمه ثابت", "شكله وحجمه ثابتان"],
+      "correct": "شكله وحجمه متغيران"
+    },
+    {
+      "q": "ما الذي يؤثر على حجم الغاز؟",
+      "options": ["الضغط ودرجة الحرارة", "اللون والرائحة", "الكثافة والكتلة", "الشكل والحجم"],
+      "correct": "الضغط ودرجة الحرارة"
+    },
+    {
+      "q": "ما هو قانون بويل؟",
+      "options": ["حجم الغاز يزداد بانخفاض الضغط بثبوت درجة الحرارة", "حجم الغاز يقل بانخفاض الضغط", "حجم الغاز لا يتغير بالضغط", "حجم الغاز يتغير بالكتلة فقط"],
+      "correct": "حجم الغاز يزداد بانخفاض الضغط بثبوت درجة الحرارة"
+    },
+    {
+      "q": "ماذا يحدث لضغط الغاز إذا تضاعف حجمه بثبوت درجة الحرارة؟",
+      "options": ["يقل إلى النصف", "يتضاعف", "يبقى ثابتا", "يزداد أربع مرات"],
+      "correct": "يقل إلى النصف"
+    },
+    {
+      "q": "لماذا يتم شراء السوائل والغازات حسب الحجم؟",
+      "options": ["لأن الحجم يحدد الكمية", "لأن الحجم يحدد اللون", "لأن الحجم يحدد الكثافة", "لأن الحجم يحدد الشكل"],
+      "correct": "لأن الحجم يحدد الكمية"
+    },
+    {
+      "q": "ما هي الكتلة؟",
+      "options": ["كمية المادة في الجسم", "حجم الجسم", "وزن الجسم", "كثافة الجسم"],
+      "correct": "كمية المادة في الجسم"
+    }
+  ],
+  "gold": [
+    {
+      "q": "ما وحدة قياس الكتلة؟",
+      "options": ["الغرام", "اللتر", "السنتيمتر", "المليلتر"],
+      "correct": "الغرام"
+    },
+    {
+      "q": "كيف تبقى كتلة الجسم؟",
+      "options": ["ثابتة مهما كان موقع الجسم", "تتغير مع الموقع", "تزداد مع الارتفاع", "تقل مع العمق"],
+      "correct": "ثابتة مهما كان موقع الجسم"
+    },
+    {
+      "q": "ما الجهاز المستخدم لقياس الكتلة؟",
+      "options": ["الميزان", "الأسطوانة المدرجة", "المخبار", "المكثاف"],
+      "correct": "الميزان"
+    },
+    {
+      "q": "ما هي الكثافة؟",
+      "options": ["كمية المادة في وحدة الحجوم", "وزن وحدة الحجوم", "حجم وحدة الكتلة", "مساحة سطح المادة"],
+      "correct": "كمية المادة في وحدة الحجوم"
+    },
+    {
+      "q": "ما معادلة الكثافة؟",
+      "options": ["الكثافة = الكتلة / الحجم", "الكثافة = الحجم / الكتلة", "الكثافة = الكتلة × الحجم", "الكثافة = الكتلة + الحجم"],
+      "correct": "الكثافة = الكتلة / الحجم"
+    },
+    {
+      "q": "ما وحدة قياس الكثافة؟",
+      "options": ["غم/سم³", "سم³/غم", "غم/سم", "سم/غم"],
+      "correct": "غم/سم³"
+    },
+    {
+      "q": "ماذا تمثل الكثافة؟",
+      "options": ["خاصية فيزيائية للمادة", "خاصية كيميائية للمادة", "خاصية ميكانيكية للمادة", "خاصة حرارية للمادة"],
+      "correct": "خاصية فيزيائية للمادة"
+    },
+    {
+      "q": "ما الذي يعتمد عليه مقدار كثافة المادة؟",
+      "options": ["الكتلة والمسافات بين الجزيئات", "اللون والرائحة", "الشكل والحجم", "الطعم واللمس"],
+      "correct": "الكتلة والمسافات بين الجزيئات"
+    },
+    {
+      "q": "متى يطفو الجسم على الماء؟",
+      "options": ["إذا كانت كثافته أقل من كثافة الماء", "إذا كانت كثافته أعلى من كثافة الماء", "إذا كانت كتلته قليلة", "إذا كان حجمه كبيرا"],
+      "correct": "إذا كانت كثافته أقل من كثافة الماء"
+    },
+    {
+      "q": "كيف تقاس كثافة الجسم الصلب؟",
+      "options": ["بقياس كتلته وحجمه ثم حساب النسبة", "بوزنه في الماء", "بقياس طوله وعرضه", "بغمره في سائل"],
+      "correct": "بقياس كتلته وحجمه ثم حساب النسبة"
+    },
+    {
+      "q": "ما كثافة الماء؟",
+      "options": ["1 غم/سم³", "0.8 غم/سم³", "2.7 غم/سم³", "13.6 غم/سم³"],
+      "correct": "1 غم/سم³"
+    },
+    {
+      "q": "ما كثافة الألمنيوم؟",
+      "options": ["2.7 غم/سم³", "1 غم/سم³", "7.86 غم/سم³", "19.3 غم/سم³"],
+      "correct": "2.7 غم/سم³"
+    },
+    {
+      "q": "ما كثافة الحديد؟",
+      "options": ["7.86 غم/سم³", "2.7 غم/سم³", "1 غم/سم³", "10.5 غم/سم³"],
+      "correct": "7.86 غم/سم³"
+    },
+    {
+      "q": "ما كثافة الذهب؟",
+      "options": ["19.3 غم/سم³", "10.5 غم/سم³", "13.6 غم/سم³", "2.7 غم/سم³"],
+      "correct": "19.3 غم/سم³"
+    },
+    {
+      "q": "ما كثافة النفط؟",
+      "options": ["0.8 غم/سم³", "1 غم/سم³", "13.6 غم/سم³", "2.7 غم/سم³"],
+      "correct": "0.8 غم/سم³"
+    },
+    {
+      "q": "كيف تقاس كثافة السائل؟",
+      "options": ["بقياس كتلته وحجمه", "بغمر جسم فيه", "بقياس لزوجته", "بقياس شكله"],
+      "correct": "بقياس كتلته وحجمه"
+    },
+    {
+      "q": "ما الجهاز المستخدم لقياس كثافة السوائل مباشرة؟",
+      "options": ["المكثاف", "الميزان", "الأسطوانة المدرجة", "المخبار"],
+      "correct": "المكثاف"
+    },
+    {
+      "q": "ماذا يحدث لكثافة الماء عند التجمد؟",
+      "options": ["تقل", "تزداد", "تبقى نفسها", "تتغير عشوائيا"],
+      "correct": "تقل"
+    },
+    {
+      "q": "لماذا تكون كرة السلة أقوى من كرة الطائرة؟",
+      "options": ["لأن كثافة الهواء فيها أعلى", "لأن كتلتها أكبر", "لأن حجمها أصغر", "لأن لونها مختلف"],
+      "correct": "لأن كثافة الهواء فيها أعلى"
+    },
+    {
+      "q": "كيف يمكن تحديد أي سائل أكثر كثافة؟",
+      "options": ["بوضعهما في وعاء واحد ورؤية أي منهما في الأسفل", "بقياس لونهما", "بقياس طعمهما", "بهز الوعاء"],
+      "correct": "بوضعهما في وعاء واحد ورؤية أي منهما في الأسفل"
+    },
+    {
+      "q": "ماذا يحدث للكتلة عند ضغط قطعة أسفنج؟",
+      "options": ["تبقى نفسها", "تزداد", "تقل", "تتغير"],
+      "correct": "تبقى نفسها"
+    },
+    {
+      "q": "ماذا يحدث للكثافة عند ضغط قطعة أسفنج؟",
+      "options": ["تزداد", "تقل", "تبقى نفسها", "تتغير عشوائيا"],
+      "correct": "تزداد"
+    },
+    {
+      "q": "ما حجم كتاب أبعاده 25سم × 18سم × 3سم؟",
+      "options": ["1350 سم³", "750 سم³", "1800 سم³", "2250 سم³"],
+      "correct": "1350 سم³"
+    },
+    {
+      "q": "ما حجم مكعب طول ضلعه 20 سم؟",
+      "options": ["8000 سم³", "4000 سم³", "2000 سم³", "6000 سم³"],
+      "correct": "8000 سم³"
+    },
+    {
+      "q": "ما حجم صخرة رفعت مستوى الماء من 80 سم³ إلى 120 سم³؟",
+      "options": ["40 سم³", "80 سم³", "120 سم³", "200 سم³"],
+      "correct": "40 سم³"
+    },
+    {
+      "q": "ما كتلة جسم كثافته 5 غم/سم³ وحجمه 24 سم³؟",
+      "options": ["120 غم", "100 غم", "140 غم", "96 غم"],
+      "correct": "120 غم"
+    },
+    {
+      "q": "ما كثافة مكعب ألمنيوم كتلته 70.74 غم وحجمه 26.2 سم³؟",
+      "options": ["2.7 غم/سم³", "2.5 غم/سم³", "2.9 غم/سم³", "3.1 غم/سم³"],
+      "correct": "2.7 غم/سم³"
+    },
+    {
+      "q": "كيف تحدد إذا كانت قطعة معدنية من الفضة النقية؟",
+      "options": ["بقياس كثافتها ومقارنتها بكثافة الفضة", "بفحص لونها", "بقياس حجمها فقط", "بوزنها في الهواء"],
+      "correct": "بقياس كثافتها ومقارنتها بكثافة الفضة"
+    },
+    {
+      "q": "تحت أي شروط تكون كثافة المادة ثابتة؟",
+      "options": ["ثبوت درجة الحرارة والضغط", "ثبوت اللون والرائحة", "ثبوت الشكل والحجم", "ثبوت الكتلة والوزن"],
+      "correct": "ثبوت درجة الحرارة والضغط"
+    },
+    {
+      "q": "كيف تساعد المسافات بين الجسيمات في تحديد الكثافة؟",
+      "options": ["كلما قلت المسافات زادت الكثافة", "كلما زادت المسافات زادت الكثافة", "المسافات لا تؤثر على الكثافة", "المسافات تؤثر على اللون فقط"],
+      "correct": "كلما قلت المسافات زادت الكثافة"
+    },
+    {
+      "q": "لماذا لا يمكن قياس الكثافة مباشرة؟",
+      "options": ["لأنها خاصية مشتقة تحتاج لقياس الكتلة والحجم", "لأنها غير مهمة", "لأنها ثابتة لكل مادة", "لأنها تتغير باستمرار"],
+      "correct": "لأنها خاصية مشتقة تحتاج لقياس الكتلة والحجم"
+    },
+    {
+      "q": "كيف يمكن أن يكون لحجمين من الغاز كتلتان متساويتان؟",
+      "options": ["إذا كانا عند ضغط مختلف ودرجة حرارة مختلفة", "إذا كانا نفس اللون", "إذا كانا نفس الشكل", "إذا كانا من نفس المادة"],
+      "correct": "إذا كانا عند ضغط مختلف ودرجة حرارة مختلفة"
+    }
+  ],
+  "diamond": [
+    {
+      "q": "ما هي الخاصية الفيزيائية التي يمكن ملاحظتها دون تغيير هوية المادة؟",
+      "options": ["اللون", "الطعم", "الرائحة", "جميع ما سبق"],
+      "correct": "جميع ما سبق"
+    },
+    {
+      "q": "ما هو مثال على التغير الفيزيائي؟",
+      "options": ["انصهار الشمع", "حرق الخشب", "تعفن الفاكهة", "صدأ الحديد"],
+      "correct": "انصهار الشمع"
+    },
+    {
+      "q": "ما هو مثال على التغير الكيميائي؟",
+      "options": ["حرق السكر", "ذوبان الملح في الماء", "ثني المعادن", "طرق المواد"],
+      "correct": "حرق السكر"
+    },
+    {
+      "q": "ما الذي يحدث عند تعفن الفاكهة؟",
+      "options": ["تغير كيميائي", "تغير فيزيائي", "تغير ميكانيكي", "تغير حراري"],
+      "correct": "تغير كيميائي"
+    },
+    {
+      "q": "ما سبب اختلاف خواص المواد الصلبة والسائلة والغازية؟",
+      "options": ["اختلاف نوع الجزيئات وتباعدها والقوى بينها", "اختلاف لونها", "اختلاف طعمها", "اختلاف رائحتها"],
+      "correct": "اختلاف نوع الجزيئات وتباعدها والقوى بينها"
+    },
+    {
+      "q": "ما الفرق بين المواد الصلبة البلورية وغير البلورية؟",
+      "options": ["البلورية لها نمط منتظم وغير البلورية عشوائية", "البلورية سائلة وغير البلورية صلبة", "البلورية غازية وغير البلورية صلبة", "لا فرق بينهما"],
+      "correct": "البلورية لها نمط منتظم وغير البلورية عشوائية"
+    },
+    {
+      "q": "ما الذي يجعل سطح السائل يتصرف كغشاء رقيق؟",
+      "options": ["الشد السطحي", "اللزوجة", "الكثافة", "الكتلة"],
+      "correct": "الشد السطحي"
+    },
+    {
+      "q": "ما الذي يحدد لزوجة السائل؟",
+      "options": ["قوة التجاذب بين جزيئاته", "لونه", "طعمه", "رائحته"],
+      "correct": "قوة التجاذب بين جزيئاته"
+    },
+    {
+      "q": "لماذا يملأ الغاز الوعاء الذي يوضع فيه؟",
+      "options": ["لأن جزيئاته تتحرك بسرعة في جميع الاتجاهات", "لأنه ثقيل", "لأنه خفيف", "لأنه بارد"],
+      "correct": "لأن جزيئاته تتحرك بسرعة في جميع الاتجاهات"
+    },
+    {
+      "q": "ما هي أمثلة على حالة البلازما؟",
+      "options": ["البرق والشفق القطبي", "الماء والجليد", "الهواء والنفط", "الخشب والمعادن"],
+      "correct": "البرق والشفق القطبي"
+    },
+    {
+      "q": "ما سبب تغير حجم الغاز بينما يبقى حجم الصلب ثابتاً؟",
+      "options": ["لأن جزيئات الغاز متباعدة وضعيفة التجاذب", "لأن الغاز أخف", "لأن الغاز غير مرئي", "لأن الغاز بارد"],
+      "correct": "لأن جزيئات الغاز متباعدة وضعيفة التجاذب"
+    },
+    {
+      "q": "كيف يمكن تمييز كرة مطاطية صلبة عن فارغة؟",
+      "options": ["بالكتلة والكثافة", "باللون فقط", "بالشكل فقط", "بالحجم فقط"],
+      "correct": "بالكتلة والكثافة"
+    },
+    {
+      "q": "لماذا لا يمكن لمادتين أن تشغلا نفس الحيز في نفس الوقت؟",
+      "options": ["بسبب خاصية الامتزاج", "بسبب خاصية التنافر", "بسبب خاصية الانضغاط", "بسبب خاصية التمدد"],
+      "correct": "بسبب خاصية الامتزاج"
+    },
+    {
+      "q": "ما الفرق بين قياس حجم السائل وقياس حجم الجسم الصلب المنتظم؟",
+      "options": ["السائل يقاس بالأواني المدرجة والصلب المنتظم بالقوانين", "لا فرق بينهما", "السائل أصعب", "الصلب أسهل"],
+      "correct": "السائل يقاس بالأواني المدرجة والصلب المنتظم بالقوانين"
+    },
+    {
+      "q": "ما الذي يحدث لجسيمات الغاز عند إضافة أثقال بثبوت درجة الحرارة؟",
+      "options": ["تتقارب ويقل الحجم", "تبتعد ويزداد الحجم", "تبقى كما هي", "تتغير عشوائيا"],
+      "correct": "تتقارب ويقل الحجم"
+    },
+    {
+      "q": "لماذا لا يمكن قياس حجم قطعة بلاستيك صغيرة بطريقة إزاحة السائل؟",
+      "options": ["لأن حجمها صغير جداً وقد لا تلاحظ تغير مستوى السائل", "لأنها تطفو", "لأنها تغرق", "لأنها تذوب"],
+      "correct": "لأن حجمها صغير جداً وقد لا تلاحظ تغير مستوى السائل"
+    },
+    {
+      "q": "ما الذي يحدث لضغط الغاز إذا تضاعف حجمه بثبوت درجة الحرارة؟",
+      "options": ["يقل إلى النصف", "يتضاعف", "يبقى ثابتا", "يزداد أربع مرات"],
+      "correct": "يقل إلى النصف"
+    },
+    {
+      "q": "هل من الضروري أن يكون لجسمين متجانسين نفس الحجم نفس الكتلة؟",
+      "options": ["نعم، إذا كانا من نفس المادة", "لا، ليس ضروريا", "نعم دائما", "لا أبدا"],
+      "correct": "نعم، إذا كانا من نفس المادة"
+    },
+    {
+      "q": "أي الكرتين لها كثافة أكبر إذا كانت لهما نفس الكتلة ولكن حجم إحداهما أكبر؟",
+      "options": ["الكرة الأصغر حجماً", "الكرة الأكبر حجماً", "لهما نفس الكثافة", "تعتمد على المادة"],
+      "correct": "الكرة الأصغر حجماً"
+    },
+    {
+      "q": "كيف تقيس كثافة حليب في قنينة زجاجية؟",
+      "options": ["بقياس كتلة الحليب وحجمه", "بهز القنينة", "بقياس لون الحليب", "بتذوق الحليب"],
+      "correct": "بقياس كتلة الحليب وحجمه"
+    },
+    {
+      "q": "إذا وضع الماء والنفط في وعاء واحد، أيهما يكون في الأعلى؟",
+      "options": ["النفط لأنه أقل كثافة", "الماء لأنه أقل كثافة", "يختلطان", "يعتمدان على الحرارة"],
+      "correct": "النفط لأنه أقل كثافة"
+    },
+    {
+      "q": "رتب المواد من الأقل إلى الأعلى كثافة: النفط، الحديد، الماء",
+      "options": ["النفط، الماء، الحديد", "الماء، النفط، الحديد", "الحديد، الماء، النفط", "النفط، الحديد، الماء"],
+      "correct": "النفط، الماء، الحديد"
+    },
+    {
+      "q": "هل قطعة ذهب حجمها 110 سم³ وكتلتها 1800 غم نقية؟",
+      "options": ["لا، لأن كثافتها أقل من كثافة الذهب", "نعم، لأن لونها أصفر", "نعم، لأنها ثقيلة", "لا، لأن حجمها كبير"],
+      "correct": "لا، لأن كثافتها أقل من كثافة الذهب"
+    },
+    {
+      "q": "ما هي الخواص الثلاث للمادة؟",
+      "options": ["الكتلة، الحجم، الكثافة", "اللون، الطعم، الرائحة", "الشكل، الحجم، الوزن", "الصلابة، السيولة، الغازية"],
+      "correct": "الكتلة، الحجم، الكثافة"
+    },
+    {
+      "q": "ما هي الدلائل على حدوث تغير كيميائي؟",
+      "options": ["تغير اللون، تصاعد غاز، تكون راسب", "تغير الشكل فقط", "تغير الحجم فقط", "تغير الموقع فقط"],
+      "correct": "تغير اللون، تصاعد غاز، تكون راسب"
+    },
+    {
+      "q": "ما الذي يحدث عند تحول الجليد إلى ماء؟",
+      "options": ["يبقى محتفظاً بكتلته", "تتغير كتلته", "يزداد حجمه", "يقل حجمه"],
+      "correct": "يبقى محتفظاً بكتلته"
+    },
+    {
+      "q": "ما هي الوحدة الأساسية لقياس الحجم في النظام الدولي؟",
+      "options": ["المتر المكعب", "اللتر", "المليلتر", "السنتمتر المكعب"],
+      "correct": "المتر المكعب"
+    },
+    {
+      "q": "كم لتر في 1 متر مكعب؟",
+      "options": ["1000 لتر", "100 لتر", "10 لتر", "1 لتر"],
+      "correct": "1000 لتر"
+    },
+    {
+      "q": "ما هو العامل الذي لا يؤثر على كثافة المادة؟",
+      "options": ["اللون", "درجة الحرارة", "الضغط", "الحالة الفيزيائية"],
+      "correct": "اللون"
+    },
+    {
+      "q": "ما الذي يحدث لكثافة الغاز عند زيادة الضغط عليه؟",
+      "options": ["تزداد", "تقل", "تبقى ثابتة", "تتغير عشوائيا"],
+      "correct": "تزداد"
+    },
+    {
+      "q": "ما هي الخاصية التي تجعل النحاس مناسباً لصنع الأسلاك الكهربائية؟",
+      "options": ["قابليته للسحب والتوصيل الجيد للكهرباء", "لونه", "كثافته", "وزنه"],
+      "correct": "قابليته للسحب والتوصيل الجيد للكهرباء"
+    },
+    {
+      "q": "ما هي الخاصية التي تجعل الذهب مناسباً للمجوهرات؟",
+      "options": ["قابليته للطرق والسحب ومظهره الجيد", "رائحته", "طعمه", "كثافته العالية فقط"],
+      "correct": "قابليته للطرق والسحب ومظهره الجيد"
+    },
+    {
+      "q": "كيف يتم تخزين الغاز في قناني المطابخ؟",
+      "options": ["بضغطه ليصبح سائلاً", "بتجميده", "بتبخيره", "بتسخينه"],
+      "correct": "بضغطه ليصبح سائلاً"
+    }
+  ]
+},
+                // نهاية أسئلة الفصل الأول
+                // بداية أسئلة الفصل الثاني
+                {
+  "id": 2,
+  "silver": [
+    {
+      "q": "ما هو تعريف القوة؟",
+      "options": ["مقدار كمية المادة في الجسم", "كل مؤثر يغير أو يحاول أن يغير من حالة الجسم الحركية أو شكله", "سرعة تحرك الجسم", "اتجاه حركة الجسم"],
+      "correct": "كل مؤثر يغير أو يحاول أن يغير من حالة الجسم الحركية أو شكله"
+    },
+    {
+      "q": "ما الوحدة المستخدمة لقياس القوة؟",
+      "options": ["الكيلوجرام", "المتر", "النيوتن", "الثانية"],
+      "correct": "النيوتن"
+    },
+    {
+      "q": "ما هو الوزن؟",
+      "options": ["كمية المادة في الجسم", "قوة الجاذبية الأرضية التي تؤثر بها الأرض في الجسم", "سرعة سقوط الجسم", "حجم الجسم"],
+      "correct": "قوة الجاذبية الأرضية التي تؤثر بها الأرض في الجسم"
+    },
+    {
+      "q": "ما مقدار تعجيل الجاذبية الأرضية؟",
+      "options": ["5 م/ث²", "9.8 م/ث²", "10 م/ث²", "15 م/ث²"],
+      "correct": "9.8 م/ث²"
+    },
+    {
+      "q": "كيف يتم تمثيل اتجاه القوة في الرسم؟",
+      "options": ["بداية السهم", "طول السهم", "رأس السهم", "خط متقطع"],
+      "correct": "رأس السهم"
+    },
+    {
+      "q": "ما الذي تمثله بداية السهم عند تمثيل القوة؟",
+      "options": ["مقدار القوة", "اتجاه القوة", "نقطة تأثير القوة", "خط فعل القوة"],
+      "correct": "نقطة تأثير القوة"
+    },
+    {
+      "q": "ما الذي يحتاجه الجسم ليتحرك من السكون؟",
+      "options": ["كتلة كبيرة", "حجم صغير", "قوة مؤثرة", "لون فاتح"],
+      "correct": "قوة مؤثرة"
+    },
+    {
+      "q": "ما الذي يوقف الجسم المتحرك؟",
+      "options": ["قوة تؤثر بعكس اتجاه حركته", "زيادة كتلته", "تقليل حجمه", "تغيير لونه"],
+      "correct": "قوة تؤثر بعكس اتجاه حركته"
+    },
+    {
+      "q": "ما هو العامل الذي لا تتغير معه الكتلة؟",
+      "options": ["قوة الجاذبية", "الموقع", "الوزن", "الضغط"],
+      "correct": "الموقع"
+    },
+    {
+      "q": "كيف تتغير حركة الجسم عند تأثير قوة غير متزنة؟",
+      "options": ["تبقى كما هي", "تتغير سرعتها أو اتجاهها", "تتوقف فوراً", "تزداد كتلته"],
+      "correct": "تتغير سرعتها أو اتجاهها"
+    },
+    {
+      "q": "ما هي قوى التماس؟",
+      "options": ["قوى تؤثر عن بعد", "قوى ناتجة عن تماس مباشر بين الأجسام", "قوى الجاذبية فقط", "قوى كهربائية فقط"],
+      "correct": "قوى ناتجة عن تماس مباشر بين الأجسام"
+    },
+    {
+      "q": "ما هي قوى المجال؟",
+      "options": ["قوى تؤثر بالتماس المباشر", "قوى تؤثر عن بعد دون تماس فعلي", "قوى الاحتكاك فقط", "قوى الدفع فقط"],
+      "correct": "قوى تؤثر عن بعد دون تماس فعلي"
+    },
+    {
+      "q": "ما الذي يقيسه الميزان النابضي؟",
+      "options": ["كتلة الجسم", "حجم الجسم", "مقدار القوة", "سرعة الجسم"],
+      "correct": "مقدار القوة"
+    },
+    {
+      "q": "ما مقدار القوة اللازمة لرفع تفاحة كتلتها 100 جرام؟",
+      "options": ["0.1 نيوتن", "1 نيوتن", "10 نيوتن", "100 نيوتن"],
+      "correct": "1 نيوتن"
+    },
+    {
+      "q": "كيف يتم حساب الوزن؟",
+      "options": ["الكتلة × الحجم", "الكتلة × تعجيل الجاذبية", "الحجم × الكثافة", "السرعة × الزمن"],
+      "correct": "الكتلة × تعجيل الجاذبية"
+    },
+    {
+      "q": "ما هو العنصر الذي يمثل مقدار القوة في الرسم؟",
+      "options": ["نقطة تأثير القوة", "اتجاه السهم", "طول السهم", "لون السهم"],
+      "correct": "طول السهم"
+    },
+    {
+      "q": "ماذا يحدث عندما تؤثر قوتان متساويتان في اتجاهين متعاكسين؟",
+      "options": ["تزيد السرعة", "يتحرك الجسم", "تساوي المحصلة صفر", "يتغير الاتجاه"],
+      "correct": "تساوي المحصلة صفر"
+    },
+    {
+      "q": "ما هي المحصلة عندما تكون القوى متزنة؟",
+      "options": ["تساوي صفر", "تساوي مجموع القوى", "تساوي الفرق بين القوى", "تساوي حاصل ضرب القوى"],
+      "correct": "تساوي صفر"
+    },
+    {
+      "q": "ما الذي يحدد تأثير القوة في الجسم؟",
+      "options": ["لون الجسم فقط", "مقدارها واتجاهها", "شكل الجسم فقط", "حجم الجسم فقط"],
+      "correct": "مقدارها واتجاهها"
+    },
+    {
+      "q": "ما نوع القوة بين المغناطيس والحديد؟",
+      "options": ["قوة تماس", "قوة مجال", "قوة احتكاك", "قوة شد"],
+      "correct": "قوة مجال"
+    },
+    {
+      "q": "ما نوع القوة عند دفع عربة باليد؟",
+      "options": ["قوة مجال", "قوة تماس", "قوة جاذبية", "قوة كهربائية"],
+      "correct": "قوة تماس"
+    },
+    {
+      "q": "ما الذي يسبب تغير اتجاه حركة كرة القدم؟",
+      "options": ["قوة متزنة", "قوة غير متزنة", "قوة الجاذبية فقط", "قوة الاحتكاك فقط"],
+      "correct": "قوة غير متزنة"
+    },
+    {
+      "q": "كيف تؤثر القوة في الجسم الساكن؟",
+      "options": ["تغير من حركته", "تغير لونه", "تزيد كتلته", "تقلل حجمه"],
+      "correct": "تغير من حركته"
+    },
+    {
+      "q": "ما هو تعريف النيوتن؟",
+      "options": ["قوة جذب الأرض لجسم كتلته 1 كجم", "قوة جذب الأرض لجسم كتلته 1/9.8 كجم", "قوة دفع جسم كتلته 1 كجم", "قوة احتكاك جسم كتلته 1 كجم"],
+      "correct": "قوة جذب الأرض لجسم كتلته 1/9.8 كجم"
+    },
+    {
+      "q": "ما الذي يبقى ثابتًا مع تغير الموقع؟",
+      "options": ["الوزن", "الكتلة", "القوة", "الحجم"],
+      "correct": "الكتلة"
+    },
+    {
+      "q": "ما الذي يتغير مع تغير قوة الجاذبية؟",
+      "options": ["الكتلة", "الوزن", "الحجم", "الكثافة"],
+      "correct": "الوزن"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 5N شرقًا و 5N غربًا؟",
+      "options": ["10N شرقًا", "10N غربًا", "0N", "5N شرقًا"],
+      "correct": "0N"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 8N شرقًا و 3N شرقًا؟",
+      "options": ["11N شرقًا", "5N شرقًا", "11N غربًا", "5N غربًا"],
+      "correct": "11N شرقًا"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 6N شمالًا و 6N جنوبًا؟",
+      "options": ["12N شمالًا", "12N جنوبًا", "0N", "6N شمالًا"],
+      "correct": "0N"
+    },
+    {
+      "q": "ما تأثير القوى المتزنة على الجسم المتحرك؟",
+      "options": ["تغير سرعته", "تغير اتجاهه", "تبقيه متحركًا بسرعة ثابتة", "توقفه فورًا"],
+      "correct": "تبقيه متحركًا بسرعة ثابتة"
+    },
+    {
+      "q": "ما تأثير القوى المتزنة على الجسم الساكن؟",
+      "options": ["تحركه", "تغير شكله", "تبقيه ساكنًا", "تزيد كتلته"],
+      "correct": "تبقيه ساكنًا"
+    },
+    {
+      "q": "ما الذي يسبب ارتداد كرة التنس بعد سقوطها؟",
+      "options": ["قوة الجاذبية", "قوة التماس مع الأرض", "قوة المجال المغناطيسي", "قوة الكهربائية"],
+      "correct": "قوة التماس مع الأرض"
+    },
+    {
+      "q": "ما الذي يجعل القارب يطفو على الماء؟",
+      "options": ["تعادل القوى المؤثرة فيه", "كثافة الماء المنخفضة", "شكل القارب", "لون القارب"],
+      "correct": "تعادل القوى المؤثرة فيه"
+    }
+  ],
+  "gold": [
+    {
+      "q": "ما هي محصلة القوى؟",
+      "options": ["مجموع كتل الأجسام", "قوة تعادل مجموعة قوى تؤثر في جسم في آن واحد", "سرعة الجسم النهائية", "اتجاه حركة الجسم"],
+      "correct": "قوة تعادل مجموعة قوى تؤثر في جسم في آن واحد"
+    },
+    {
+      "q": "كيف تحسب محصلة قوتين في نفس الاتجاه؟",
+      "options": ["بجمعهما", "بطرحهما", "بضربهما", "بقسمتهما"],
+      "correct": "بجمعهما"
+    },
+    {
+      "q": "كيف تحسب محصلة قوتين في اتجاهين متعاكسين؟",
+      "options": ["بجمعهما", "بطرح الأصغر من الأكبر", "بضربهما", "بقسمتهما"],
+      "correct": "بطرح الأصغر من الأكبر"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين متعامدين 3N شرقًا و 4N شمالًا؟",
+      "options": ["5N", "7N", "12N", "1N"],
+      "correct": "5N"
+    },
+    {
+      "q": "ما القانون المستخدم لحساب محصلة قوتين متعامدين؟",
+      "options": ["قانون أوم", "نظرية فيثاغورس", "قانون نيوتن الأول", "قانون حفظ الطاقة"],
+      "correct": "نظرية فيثاغورس"
+    },
+    {
+      "q": "متى تكون محصلة القوى صفرًا؟",
+      "options": ["عندما تكون القوى متزنة", "عندما تكون القوى غير متزنة", "عندما تكون القوى في نفس الاتجاه", "عندما تكون القوى متعامدة"],
+      "correct": "عندما تكون القوى متزنة"
+    },
+    {
+      "q": "ما الفرق بين القوى المتزنة وغير المتزنة؟",
+      "options": ["المتزنة تغير الحركة، غير المتزنة لا تغيرها", "المتزنة لا تغير الحركة، غير المتزنة تغيرها", "كلاهما يغير الحركة", "كلاهما لا يغير الحركة"],
+      "correct": "المتزنة لا تغير الحركة، غير المتزنة تغيرها"
+    },
+    {
+      "q": "ما مثال على القوى المتزنة؟",
+      "options": ["كررة تتحرك بسرعة ثابتة", "كررة تتسارع", "كررة تغير اتجاهها", "كررة تسقط"],
+      "correct": "كررة تتحرك بسرعة ثابتة"
+    },
+    {
+      "q": "ما مثال على القوى غير المتزنة؟",
+      "options": ["كتاب على طاولة", "سيارة تتسارع", "كرة معلقة بسلك", "جسم طاف على الماء"],
+      "correct": "سيارة تتسارع"
+    },
+    {
+      "q": "ما الذي يحدث عندما تؤثر قوة غير متزنة في جسم؟",
+      "options": ["يظل ساكنًا", "يتحرك بسرعة ثابتة", "يتسارع أو يتباطأ", "يغير لونه"],
+      "correct": "يتسارع أو يتباطأ"
+    },
+    {
+      "q": "ما هي أنواع القوى الأساسية في الطبيعة؟",
+      "options": ["قوة الجاذبية، القوة النووية الضعيفة، القوة الكهربائية، القوة النووية القوية", "قوة الاحتكاك، قوة الشد، قوة الدفع، قوة السحب", "قوة التماس، قوة المجال، قوة الوزن، قوة التعجيل", "قوة الماء، قوة الهواء، قوة الأرض، قوة النار"],
+      "correct": "قوة الجاذبية، القوة النووية الضعيفة، قوة الكهربائية، القوة النووية القوية"
+    },
+    {
+      "q": "ما هي القوة المسؤولة عن ربط النظام الشمسي؟",
+      "options": ["القوة النووية القوية", "قوة الجاذبية", "القوة الكهربائية", "القوة النووية الضعيفة"],
+      "correct": "قوة الجاذبية"
+    },
+    {
+      "q": "ما هي القوة المسؤولة عن الانحلال الإشعاعي؟",
+      "options": ["قوة الجاذبية", "القوة النووية الضعيفة", "القوة الكهربائية", "القوة النووية القوية"],
+      "correct": "القوة النووية الضعيفة"
+    },
+    {
+      "q": "ما هي القوة الرابطة للذرات؟",
+      "options": ["قوة الجاذبية", "القوة النووية الضعيفة", "القوة الكهربائية", "القوة النووية القوية"],
+      "correct": "القوة الكهربائية"
+    },
+    {
+      "q": "كيف تؤثر القوة في حركة الجسم؟",
+      "options": ["تغير سرعته أو اتجاهه", "تغير لونه أو شكله", "تغير كتلته أو حجمه", "تغير درجة حرارته"],
+      "correct": "تغير سرعته أو اتجاهه"
+    },
+    {
+      "q": "ما الذي يسبب تغير سرعة الجسم؟",
+      "options": ["قوة متزنة", "قوة غير متزنة", "قوة الجاذبية فقط", "قوة الاحتكاك فقط"],
+      "correct": "قوة غير متزنة"
+    },
+    {
+      "q": "ما مقدار القوة اللازمة لرفع كيس به 10 تفاحات (تقريبًا 1kg)؟",
+      "options": ["1N", "10N", "100N", "1000N"],
+      "correct": "10N"
+    },
+    {
+      "q": "ما هو وزن جسم كتلته 60kg على الأرض؟",
+      "options": ["60N", "588N", "600N", "60kg"],
+      "correct": "588N"
+    },
+    {
+      "q": "كيف يتم تمثيل قوة مقدارها 50N شمالًا؟",
+      "options": ["سهم طوله 5cm إذا كان المقياس 10N/cm", "سهم طوله 10cm إذا كان المقياس 5N/cm", "سهم طوله 50cm إذا كان المقياس 1N/cm", "سهم طوله 2.5cm إذا كان المقياس 20N/cm"],
+      "correct": "سهم طوله 5cm إذا كان المقياس 10N/cm"
+    },
+    {
+      "q": "ما هو اتجاه محصلة قوتين 40N شرقًا و 30N جنوبًا؟",
+      "options": ["شمال شرق", "جنوب شرق", "شمال غرب", "جنوب غرب"],
+      "correct": "جنوب شرق"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 12N غربًا و 5N جنوبًا؟",
+      "options": ["13N", "17N", "7N", "60N"],
+      "correct": "13N"
+    },
+    {
+      "q": "متى تكون محصلة القوى أكبر ما يمكن؟",
+      "options": ["عندما تكون القوى في اتجاهين متعاكسين", "عندما تكون القوى متعامدة", "عندما تكون القوى في نفس الاتجاه", "عندما تكون القوى متزنة"],
+      "correct": "عندما تكون القوى في نفس الاتجاه"
+    },
+    {
+      "q": "متى تكون محصلة القوى أصغر ما يمكن؟",
+      "options": ["عندما تكون القوى في نفس الاتجاه", "عندما تكون القوى متعامدة", "عندما تكون القوى في اتجاهين متعاكسين ومتساويتين", "عندما تكون القوى غير متزنة"],
+      "correct": "عندما تكون القوى في اتجاهين متعاكسين ومتساويتين"
+    },
+    {
+      "q": "ما الذي يحدث للجسم عندما تكون محصلة القوى عليه صفرًا؟",
+      "options": ["يتسارع", "يتباطأ", "يغير اتجاهه", "يبقى ساكنًا أو يتحرك بسرعة ثابتة"],
+      "correct": "يبقى ساكنًا أو يتحرك بسرعة ثابتة"
+    },
+    {
+      "q": "ما أهمية معرفة اتجاه القوى عند إيجاد المحصلة؟",
+      "options": ["لحساب كتلة الجسم", "لحساب حجم الجسم", "لتحديد اتجاه المحصلة", "لتحديد لون الجسم"],
+      "correct": "لتحديد اتجاه المحصلة"
+    },
+    {
+      "q": "ما تأثير القوة على الجسم المرن؟",
+      "options": ["تغير طوله أو شكله", "تغير لونه", "تغير كتلته", "تغير درجة حرارته"],
+      "correct": "تغير طوله أو شكله"
+    },
+    {
+      "q": "ما الذي يجعل السيارة تتوقف عند استخدام الفرامل؟",
+      "options": ["قوة غير متزنة بعكس اتجاه الحركة", "قوة متزنة في اتجاه الحركة", "قوة الجاذبية", "قوة الاحتكاك مع الهواء"],
+      "correct": "قوة غير متزنة بعكس اتجاه الحركة"
+    },
+    {
+      "q": "ما الذي يسبب تغير اتجاه حركة كرة المنضدة؟",
+      "options": ["قوة المضرب", "قوة الجاذبية", "قوة الاحتكاك", "قوة المجال المغناطيسي"],
+      "correct": "قوة المضرب"
+    },
+    {
+      "q": "كيف يمكن زيادة سرعة الأرجوحة؟",
+      "options": ["بدفعها في اتجاه حركتها", "بدفعها عكس اتجاه حركتها", "بزيادة كتلتها", "بتقليل حجمها"],
+      "correct": "بدفعها في اتجاه حركتها"
+    },
+    {
+      "q": "ما هو وزن رائد الفضاء على القمر مقارنة بالأرض؟",
+      "options": ["أقل", "أكثر", "متساوي", "يعتمد على كتلته"],
+      "correct": "أقل"
+    },
+    {
+      "q": "ما الذي يحافظ على الغلاف الجوي للأرض؟",
+      "options": ["قوة الجاذبية", "القوة النووية", "القوة الكهربائية", "قوة الاحتكاك"],
+      "correct": "قوة الجاذبية"
+    },
+    {
+      "q": "ما مشكلة رواد الفضاء بسبب انعدام الوزن؟",
+      "options": ["ضعف العضلات", "زيادة الوزن", "تغير لون البشرة", "زيادة الطول"],
+      "correct": "ضعف العضلات"
+    },
+    {
+      "q": "ما فائدة حزام الأمان في السيارة؟",
+      "options": ["يحمي من الاصطدام عند التوقف المفاجئ", "يزيد من سرعة السيارة", "يقلل من استهلاك الوقود", "يحسن من مظهر السيارة"],
+      "correct": "يحمي من الاصطدام عند التوقف المفاجئ"
+    }
+  ],
+  "diamond": [
+    {
+      "q": "ما هي المعادلة الصحيحة لحساب الوزن؟",
+      "options": ["W = m × g", "W = m ÷ g", "W = m + g", "W = m - g"],
+      "correct": "W = m × g"
+    },
+    {
+      "q": "إذا كانت كتلة الجسم 10kg، فما وزنه على الأرض؟",
+      "options": ["10N", "98N", "100N", "108N"],
+      "correct": "98N"
+    },
+    {
+      "q": "ما مقدار القوة التي يقيسها الميزان النابضي عند تعليق جسم كتلته 1kg؟",
+      "options": ["1N", "9.8N", "10N", "98N"],
+      "correct": "9.8N"
+    },
+    {
+      "q": "كيف يتم حساب محصلة قوتين 7N شرقًا و 4N غربًا؟",
+      "options": ["11N شرقًا", "3N شرقًا", "11N غربًا", "3N غربًا"],
+      "correct": "3N شرقًا"
+    },
+    {
+      "q": "ما مقدار وزنه على القمر إذا كان وزن جسم على الأرض 588N؟",
+      "options": ["588N", "98N", "58.8N", "588kg"],
+      "correct": "98N"
+    },
+    {
+      "q": "ما محصلة قوتين 5N شمالًا و 12N شرقًا؟",
+      "options": ["13N", "17N", "7N", "60N"],
+      "correct": "13N"
+    },
+    {
+      "q": "إذا كانت محصلة قوتين متعامدتين 25N وإحداهما 7N، فما مقدار القوة الأخرى؟",
+      "options": ["18N", "24N", "32N", "625N"],
+      "correct": "24N"
+    },
+    {
+      "q": "ما مقدار القوة المحصلة لثلاث قوى 3N شرقًا، 4N شمالًا، 5N غربًا؟",
+      "options": ["12N", "4N شمالًا و 2N غربًا", "4N شمالًا و 2N شرقًا", "0N"],
+      "correct": "4N شمالًا و 2N غربًا"
+    },
+    {
+      "q": "كيف تؤثر قوة مقدارها 20N باتجاه الغرب على جسم؟",
+      "options": ["تمثيلها بسهم طوله 4cm إذا كان المقياس 5N/cm", "تمثيلها بسهم طوله 5cm إذا كان المقياس 4N/cm", "تمثيلها بسهم طوله 10cm إذا كان المقياس 2N/cm", "تمثيلها بسهم طوله 2cm إذا كان المقياس 10N/cm"],
+      "correct": "تمثيلها بسهم طوله 4cm إذا كان المقياس 5N/cm"
+    },
+    {
+      "q": "ما هو وزن جسم كتلته 100kg على الأرض؟",
+      "options": ["100N", "980N", "1000N", "1080N"],
+      "correct": "980N"
+    },
+    {
+      "q": "إذا كان وزن جسم 196N على الأرض، فما كتلته؟",
+      "options": ["20kg", "19.6kg", "200kg", "196kg"],
+      "correct": "20kg"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 15N جنوبًا و 8N جنوبًا؟",
+      "options": ["23N جنوبًا", "7N جنوبًا", "23N شمالًا", "7N شمالًا"],
+      "correct": "23N جنوبًا"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 20N شرقًا و 20N غربًا؟",
+      "options": ["40N شرقًا", "40N غربًا", "0N", "20N شرقًا"],
+      "correct": "0N"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 6N غربًا و 8N شمالًا؟",
+      "options": ["10N", "14N", "2N", "48N"],
+      "correct": "10N"
+    },
+    {
+      "q": "ما اتجاه محصلة قوتين 9N شمالًا و 12N شرقًا؟",
+      "options": ["شمال شرق بزاوية 36.9°", "شمال غرب بزاوية 36.9°", "جنوب شرق بزاوية 53.1°", "جنوب غرب بزاوية 53.1°"],
+      "correct": "شمال شرق بزاوية 36.9°"
+    },
+    {
+      "q": "ما مقدار القوة اللازمة لرفع جسم وزنه 50N؟",
+      "options": ["25N", "50N", "大于50N", "小于50N"],
+      "correct": "大于50N"
+    },
+    {
+      "q": "إذا كانت قوة الجاذبية على القمر 1.6N/kg، فما وزن جسم كتلته 30kg على القمر؟",
+      "options": ["30N", "48N", "180N", "294N"],
+      "correct": "48N"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين متعامدتين إذا كانت الزاوية بينهما 90° ومقدارهما 5N و 12N؟",
+      "options": ["13N", "17N", "7N", "60N"],
+      "correct": "13N"
+    },
+    {
+      "q": "كيف تؤثر قوتان متساويتان في اتجاهين متعاكسين على الجسم؟",
+      "options": ["تسببان حركته", "تسببان تسارعه", "تسببان اتزانه", "تسببان تغير شكله"],
+      "correct": "تسببان اتزانه"
+    },
+    {
+      "q": "ما هو مقدار وتعجيل الجاذبية الأرضية؟",
+      "options": ["9.8 m/s²", "9.8 N/kg", "10 m/s²", "10 N/kg"],
+      "correct": "9.8 N/kg"
+    },
+    {
+      "q": "إذا كان تعجيل الجاذبية على المشتري 24.5 m/s²، فما وزن جسم كتلته 10kg على المشتري؟",
+      "options": ["10N", "98N", "245N", "980N"],
+      "correct": "245N"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 10N و 24N متعامدتين؟",
+      "options": ["26N", "34N", "14N", "240N"],
+      "correct": "26N"
+    },
+    {
+      "q": "ما هو وزن جسم كتلته 0.5kg على الأرض؟",
+      "options": ["0.5N", "4.9N", "5N", "9.8N"],
+      "correct": "4.9N"
+    },
+    {
+      "q": "كيف يتم حساب محصلة قوتين لهما نفس نقطة التأثير؟",
+      "options": ["بجمعهما إذا كانا في نفس الاتجاه", "بطرحهما إذا كانا في اتجاهين متعاكسين", "باستخدام نظرية فيثاغورس إذا كانا متعامدين", "جميع ما سبق"],
+      "correct": "جميع ما سبق"
+    },
+    {
+      "q": "ما مقدار القوة المحصلة لقوتين 18N شمالًا و 24N شرقًا؟",
+      "options": ["30N", "42N", "6N", "432N"],
+      "correct": "30N"
+    },
+    {
+      "q": "إذا كانت محصلة قوتين متعامدتين 25N وإحداهما 15N، فما مقدار القوة الأخرى؟",
+      "options": ["10N", "20N", "30N", "40N"],
+      "correct": "20N"
+    },
+    {
+      "q": "ما مقدار الوزن الذي يشعر به رائد فضاء كتلته 80kg على القمر (g = 1.6 N/kg)؟",
+      "options": ["80N", "128N", "784N", "800N"],
+      "correct": "128N"
+    },
+    {
+      "q": "كيف تتغير محصلة القوى إذا أضفنا قوة ثالثة إلى قوتين متعادلتين؟",
+      "options": ["تصبح غير متزنة", "تبقى متزنة", "تعتمد على القوة الثالثة", "ت become صفر"],
+      "correct": "تعتمد على القوة الثالثة"
+    },
+    {
+      "q": "ما هو مقدار القوة التي يجب تطبيقها لتحريك جسم كتلته 2kg بسرعة ثابتة على سطح أملس؟",
+      "options": ["0N", "2N", "19.6N", "39.2N"],
+      "correct": "0N"
+    },
+    {
+      "q": "إذا كانت قوة الجاذبية على كوكب ما 20 N/kg، فما كتلة جسم وزنه 100N على هذا الكوكب؟",
+      "options": ["5kg", "10kg", "20kg", "100kg"],
+      "correct": "5kg"
+    },
+    {
+      "q": "ما مقدار محصلة قوتين 30N و 40N تعملان في اتجاهين متعاكسين؟",
+      "options": ["10N", "70N", "10N في اتجاه الأكبر", "70N في اتجاه الأكبر"],
+      "correct": "10N في اتجاه الأكبر"
+    },
+    {
+      "q": "كيف يؤثر انعدام الوزن على الدورة الدموية لرواد الفضاء؟",
+      "options": ["يسبب مشاكل في الدورة الدموية", "يحسن الدورة الدموية", "لا يؤثر", "يسبب زيادة في ضغط الدم"],
+      "correct": "يسبب مشاكل في الدورة الدموية"
+    },
+    {
+      "q": "ما هي القوة التي تجعل القارب يتحرك عند تقريب المغناطيس؟",
+      "options": ["قوة التماس", "قوة المجال المغناطيسي", "قوة الجاذبية", "قوة الاحتكاك"],
+      "correct": "قوة المجال المغناطيسي"
+    },
+    {
+      "q": "ما الذي يحدث للجسم عندما تؤثر فيه قوة محصلة مقدارها 10N؟",
+      "options": ["يتسارع بمقدار يتناسب مع كتلته", "يتباطأ بمقدار ثابت", "يتحرك بسرعة ثابتة", "يبقى ساكنًا"],
+      "correct": "يتسارع بمقدار يتناسب مع كتلته"
+    }
+  ]
+},
+                // نهاية أسئلة الفصل الثاني
+                // بداية أسئلة الفصل الثالث
+                {
+                    id: 3,
+                   "silver": [
+    {
+      "q": "ما هو تعريف الضغط؟",
+      "options": ["القوة المؤثرة على وحدة المساحة", "الكتلة على الحجم", "الوزن على المساحة", "الحجم على الكتلة"],
+      "correct": "القوة المؤثرة على وحدة المساحة"
+    },
+    {
+      "q": "ما وحدة قياس الضغط؟",
+      "options": ["نيوتن", "باسكال", "كيلوجرام", "متر"],
+      "correct": "باسكال"
+    },
+    {
+      "q": "ما العوامل المؤثرة في الضغط؟",
+      "options": ["القوة والمساحة", "الكتلة والحجم", "الوزن والطول", "الحجم والكثافة"],
+      "correct": "القوة والمساحة"
+    },
+    {
+      "q": "ما العلاقة بين الضغط والمساحة؟",
+      "options": ["علاقة طردية", "علاقة عكسية", "لا توجد علاقة", "علاقة تربيعية"],
+      "correct": "علاقة عكسية"
+    },
+    {
+      "q": "لماذا تكون إطارات الشاحنات عريضة؟",
+      "options": ["لزيادة السرعة", "لتقليل الضغط على الطريق", "لتحسين المظهر", "لزيادة الارتفاع"],
+      "correct": "لتقليل الضغط على الطريق"
+    },
+    {
+      "q": "إذا كانت القوة 200 نيوتن والمساحة 0.01 م²، فما الضغط؟",
+      "options": ["2000 باسكال", "20000 باسكال", "200 باسكال", "20 باسكال"],
+      "correct": "20000 باسكال"
+    },
+    {
+      "q": "ما سبب صعوبة حمل حقيبة بحزام رفيع؟",
+      "options": ["لثقل الحقيبة", "لأن الضغط يزيد", "لضيق الحزام", "لأن المساحة صغيرة"],
+      "correct": "لأن المساحة صغيرة"
+    },
+    {
+      "q": "لماذا تكون أبرة المحقن حادة؟",
+      "options": ["لزيادة الضغط", "لتقليل الضغط", "لتحسين المظهر", "لتنظيف الجلد"],
+      "correct": "لزيادة الضغط"
+    },
+    {
+      "q": "ما فائدة السرفة حول عجلات الدبابات؟",
+      "options": ["لزيادة السرعة", "لتقليل الضغط على التربة", "لزيادة الارتفاع", "لتحسين المظهر"],
+      "correct": "لتقليل الضغط على التربة"
+    },
+    {
+      "q": "لماذا توضع ألواح عريضة تحت عجلات السيارة في الطين؟",
+      "options": ["لزيادة الاحتكاك", "لتقليل الضغط", "لزيادة السرعة", "لتحسين التوازن"],
+      "correct": "لتقليل الضغط"
+    },
+    {
+      "q": "ما هو الضغط الجوي؟",
+      "options": ["ضغط الهواء على الأرض", "ضغط الماء على الهواء", "ضغط الأرض على الهواء", "ضغط الغلاف الجوي على الأرض"],
+      "correct": "ضغط الغلاف الجوي على الأرض"
+    },
+    {
+      "q": "ما قيمة الضغط الجوي عند سطح البحر؟",
+      "options": ["101325 باسكال", "1000 باسكال", "50000 باسكال", "7600 باسكال"],
+      "correct": "101325 باسكال"
+    },
+    {
+      "q": "لماذا يصعب التنفس على قمم الجبال؟",
+      "options": ["لبرودة الجو", "لقلة الضغط الجوي", "لشدة الرياح", "لنقص الأكسجين"],
+      "correct": "لقلة الضغط الجوي"
+    },
+    {
+      "q": "كيف يعمل السيفون؟",
+      "options": ["بفعل الجاذبية", "بفعل فرق الضغط", "بفعل المغناطيس", "بفعل الحرارة"],
+      "correct": "بفعل فرق الضغط"
+    },
+    {
+      "q": "ما الذي يدفع العصير في قصبة الشرب؟",
+      "options": ["ضغط الهواء", "ضغط الماء", "ضغط اليد", "ضغط الجاذبية"],
+      "correct": "ضغط الهواء"
+    },
+    {
+      "q": "كيف يحدث الشهيق؟",
+      "options": ["بانقباض الرئتين", "بتوسع الرئتين وانخفاض الضغط", "بزيادة ضغط الرئتين", "بانخفاض حرارة الجسم"],
+      "correct": "بتوسع الرئتين وانخفاض الضغط"
+    },
+    {
+      "q": "ما هو الضغط الجانبي؟",
+      "options": ["ضغط السائل على الجوانب", "ضغط الهواء على السائل", "ضغط الأرض على الهواء", "ضغط الغاز على السائل"],
+      "correct": "ضغط السائل على الجوانب"
+    },
+    {
+      "q": "لماذا تكون قاعدة السدود عريضة؟",
+      "options": ["لتحمل ضغط الماء", "لتحسين المظهر", "لتقليل التكلفة", "لزيادة الارتفاع"],
+      "correct": "لتحمل ضغط الماء"
+    },
+    {
+      "q": "ما هي التوربينات؟",
+      "options": ["آلات لطحن الحبوب", "آلات لتوليد الكهرباء من الماء", "آلات للري", "آلات للتنقيب"],
+      "correct": "آلات لتوليد الكهرباء من الماء"
+    },
+    {
+      "q": "ماذا يحدث للماء في الأواني المستطرقة؟",
+      "options": ["يختلف مستواه", "يتساوى مستواه", "يتبخر", "يتجمد"],
+      "correct": "يتساوى مستواه"
+    },
+    {
+      "q": "ما العوامل المؤثرة في ضغط السائل؟",
+      "options": ["العمق والكثافة", "اللون والطعم", "الحجم والكتلة", "السرعة والتسارع"],
+      "correct": "العمق والكثافة"
+    },
+    {
+      "q": "كيف يتولد ضغط الغاز؟",
+      "options": ["باصطدام الجزيئات", "بتبخر السائل", "بتكثف الغاز", "بانصهار الجليد"],
+      "correct": "باصطدام الجزيئات"
+    },
+    {
+      "q": "لماذا تنكمش كرة القدم شتاء؟",
+      "options": [" لانخفاض الحرارة والضغط", "لارتفاع الحرارة", "لتعرضها للرياح", "لبللها بالماء"],
+      "correct": " لانخفاض الحرارة والضغط"
+    },
+    {
+      "q": "ما سبب انفجار الإطارات صيفاً؟",
+      "options": [" لزيادة الحرارة والضغط", "لبرودة الجو", "للقوة الطاردة", "لاحتكاك العجلات"],
+      "correct": " لزيادة الحرارة والضغط"
+    },
+    {
+      "q": "لماذا لا نشعر بالضغط الجوي؟",
+      "options": ["لوجود ضغط داخلي معادل", "لضعف حاسة اللمس", "لأنه خفيف", "لأنه غير مؤثر"],
+      "correct": "لوجود ضغط داخلي معادل"
+    },
+    {
+      "q": "ما هو وزن عمود السائل؟",
+      "options": ["القوة التي يسببها ضغط السائل", "كتلة السائل", "حجم السائل", "كثافة السائل"],
+      "correct": "القوة التي يسببها ضغط السائل"
+    },
+    {
+      "q": "كيف نقيس قوة الطفو؟",
+      "options": ["بقياس الفرق في الوزن بين الهواء والماء", "بقياس الحجم", "بقياس الكثافة", "بقياس الضغط"],
+      "correct": "بقياس الفرق في الوزن بين الهواء والماء"
+    },
+    {
+      "q": "ما هو مبدأ أرخميدس؟",
+      "options": ["قوة الطفو تساوي وزن المائع المزاح", "قوة الطفو تساوي حجم الجسم", "قوة الطفو تساوي كتلة الجسم", "قوة الطفو تساوي كثافة المائع"],
+      "correct": "قوة الطفو تساوي وزن المائع المزاح"
+    },
+    {
+      "q": "ما هي قوة الطفو؟",
+      "options": ["قوة دفع المائع للجسم", "قوة جذب الأرض للجسم", "قوة احتكاك الجسم", "قوة قصور الجسم"],
+      "correct": "قوة دفع المائع للجسم"
+    },
+    {
+      "q": "لماذا يشعر السباح بأن جسمه أخف؟",
+      "options": ["بفعل قوة الطفو", "بفعل برودة الماء", "بفعل ملوحة الماء", "بفعل حركة الماء"],
+      "correct": "بفعل قوة الطفو"
+    },
+    {
+      "q": "ما هو الوزن الظاهري؟",
+      "options": ["الوزن في الهواء", "الوزن في الماء بعد طرح قوة الطفو", "كتلة الجسم", "حجم الجسم"],
+      "correct": "الوزن في الماء بعد طرح قوة الطفو"
+    },
+    {
+      "q": "ماذا يساوي حجم الماء المزاح؟",
+      "options": ["حجم الجسم المغمور", "كتلة الجسم", "كثافة الجسم", "وزن الجسم"],
+      "correct": "حجم الجسم المغمور"
+    },
+    {
+      "q": "هل ينطبق مبدأ أرخميدس على الغازات؟",
+      "options": ["نعم", "لا", "أحياناً", "فقط على السوائل"],
+      "correct": "نعم"
+    }
+  ],
+  "gold": [
+    {
+      "q": "ما العلاقة بين الضغط والقوة؟",
+      "options": ["علاقة طردية", "علاقة عكسية", "لا توجد علاقة", "علاقة تربيعية"],
+      "correct": "علاقة طردية"
+    },
+    {
+      "q": "إذا زادت المساحة مع ثبات القوة، ماذا يحدث للضغط؟",
+      "options": [" يزيد", " يقل", " يبقى ثابتاً", " يتضاعف"],
+      "correct": " يقل"
+    },
+    {
+      "q": "ما معنى أن الضغط = 10000 باسكال؟",
+      "options": ["قوة 10000 نيوتن على متر مربع", "قوة 100 نيوتن على متر مربع", "قوة 1000 نيوتن على سنتيمتر مربع", "قوة 10 نيوتن على متر مربع"],
+      "correct": "قوة 10000 نيوتن على متر مربع"
+    },
+    {
+      "q": "لماذا تصمم أعمدة البنايات عريضة من الأسفل؟",
+      "options": ["لتتحمل الضغط الكبير", "لتحسين المظهر", "لتقليل التكلفة", "لزيادة الارتفاع"],
+      "correct": "لتتحمل الضغط الكبير"
+    },
+    {
+      "q": "ما تأثير زيادة القوة على الضغط؟",
+      "options": [" يزيد الضغط", " يقل الضغط", " لا يؤثر", " يغير الاتجاه"],
+      "correct": " يزيد الضغط"
+    },
+    {
+      "q": "كيف يمكن زيادة الضغط؟",
+      "options": ["بزيادة القوة أو تقليل المساحة", "بتقليل القوة أو زيادة المساحة", "بزيادة الحجم", "بتقليل الكثافة"],
+      "correct": "بزيادة القوة أو تقليل المساحة"
+    },
+    {
+      "q": "ما الفرق بين ضغط السوائل وضغط الغازات؟",
+      "options": ["السوائل تضغط في جميع الاتجاهات، الغازات أيضاً", "السوائل تضغط لأسفل فقط", "الغازات تضغط لأعلى فقط", "لا يوجد فرق"],
+      "correct": "السوائل تضغط في جميع الاتجاهات، الغازات أيضاً"
+    },
+    {
+      "q": "لماذا يندفع الماء من الثقب السفلي بقوة أكبر؟",
+      "options": [" لزيادة الضغط عند القاع", "لقلة الضغط عند القاع", "لبرودة الماء", "لحرارة الماء"],
+      "correct": " لزيادة الضغط عند القاع"
+    },
+    {
+      "q": "ما الذي يحدد ضغط السائل عند نقطة؟",
+      "options": ["العمق وكثافة السائل", "لون السائل", "طعم السائل", "سرعة السائل"],
+      "correct": "العمق وكثافة السائل"
+    },
+    {
+      "q": "كيف يؤثر العمق في ضغط السائل؟",
+      "options": [" يزيد الضغط بزيادة العمق", " يقل الضغط بزيادة العمق", " لا يتأثر", " يتغير عشوائياً"],
+      "correct": " يزيد الضغط بزيادة العمق"
+    },
+    {
+      "q": "كيف تؤثر الكثافة في ضغط السائل؟",
+      "options": [" يزيد الضغط بزيادة الكثافة", " يقل الضغط بزيادة الكثافة", " لا يتأثر", " يتناسب عكسياً"],
+      "correct": " يزيد الضغط بزيادة الكثافة"
+    },
+    {
+      "q": "لماذا لا يمكن حساب الضغط الجوي كضغط السائل؟",
+      "options": ["لأن الهواء قابل للانضغاط", "لأن الهواء ثقيل", "لأن الهواء بلا لون", "لأن الهواء بلا طعم"],
+      "correct": "لأن الهواء قابل للانضغاط"
+    },
+    {
+      "q": "ما سبب اختلاف الضغط بين نقطتين في سائل؟",
+      "options": ["اختلاف العمق أو الكثافة", "اختلاف اللون", "اختلاف الطعم", "اختلاف الشكل"],
+      "correct": "اختلاف العمق أو الكثافة"
+    },
+    {
+      "q": "كيف ينشأ الضغط الجوي؟",
+      "options": ["بسبب وزن الغلاف الجوي", "بسبب دوران الأرض", "بسبب جاذبية القمر", "بسبب حرارة الشمس"],
+      "correct": "بسبب وزن الغلاف الجوي"
+    },
+    {
+      "q": "لماذا يقل الضغط الجوي على المرتفعات؟",
+      "options": [" لقلة عمود الهواء", " لبرودة الجو", " لشدة الرياح", " لنقص الأكسجين"],
+      "correct": " لقلة عمود الهواء"
+    },
+    {
+      "q": "ما الذي يجعل السائل يرتفع في الأنبوب؟",
+      "options": ["فرق الضغط", "فرق الحرارة", "فرق الكثافة", "فرق اللون"],
+      "correct": "فرق الضغط"
+    },
+    {
+      "q": "كيف تعمل المكنسة الكهربائية؟",
+      "options": ["بخلق فرق ضغط", "بخلق مجال مغناطيسي", "بخلق تيار كهربائي", "بخلق حرارة"],
+      "correct": "بخلق فرق ضغط"
+    },
+    {
+      "q": "ما أساس عمل المحقنة الطبية؟",
+      "options": ["فرق الضغط", "الجاذبية", "المغناطيسية", "الحرارة"],
+      "correct": "فرق الضغط"
+    },
+    {
+      "q": "ما مقدار الضغط الذي تولده البذور النامية؟",
+      "options": ["حوالي 20 ضعف الضغط الجوي", "ضعف الضغط الجوي", "نصف الضغط الجوي", "يساوي الضغط الجوي"],
+      "correct": "حوالي 20 ضعف الضغط الجوي"
+    },
+    {
+      "q": "ما اتجاه قوة الطفو؟",
+      "options": ["إلى الأعلى", "إلى الأسفل", "أفقي", "مائل"],
+      "correct": "إلى الأعلى"
+    },
+    {
+      "q": "متى يطفو الجسم؟",
+      "options": ["إذا كانت قوة الطفو أكبر من أو تساوي الوزن", "إذا كانت قوة الطفو أقل من الوزن", "إذا كانت الكثافة متساوية", "إذا كان الحجم كبيراً"],
+      "correct": "إذا كانت قوة الطفو أكبر من أو تساوي الوزن"
+    },
+    {
+      "q": "متى يغطس الجسم؟",
+      "options": ["إذا كان وزنه أكبر من قوة الطفو", "إذا كان وزنه أقل من قوة الطفو", "إذا كانت كثافته منخفضة", "إذا كان حجمه صغيراً"],
+      "correct": "إذا كان وزنه أكبر من قوة الطفو"
+    },
+    {
+      "q": "كيف تغطس الغواصة؟",
+      "options": ["بزيادة وزنها بدخول الماء", "بتقليل وزنها", "بزيادة حجمها", "بتقليل حجمها"],
+      "correct": "بزيادة وزنها بدخول الماء"
+    },
+    {
+      "q": "كيف تطفو الغواصة؟",
+      "options": ["بتقليل وزنها بخروج الماء", "بزيادة وزنها", "بتقليل حجمها", "بزيادة كثافتها"],
+      "correct": "بتقليل وزنها بخروج الماء"
+    },
+    {
+      "q": "لماذا تطفو الباخرة الحديدية؟",
+      "options": ["لأن حجمها الكبير يقلل كثافتها الكلية", "لأن الحديد يطفو", "لأن الماء مالح", "لأن شكلها انسيابي"],
+      "correct": "لأن حجمها الكبير يقلل كثافتها الكلية"
+    },
+    {
+      "q": "ما العامل الرئيسي في طفو الجسم؟",
+      "options": ["كثافة الجسم مقارنة بكثافة المائع", "لون الجسم", "شكل الجسم", "طعم الجسم"],
+      "correct": "كثافة الجسم مقارنة بكثافة المائع"
+    },
+    {
+      "q": "كيف تغير السمكة عمقها؟",
+      "options": ["بتغيير حجم كيس Swim bladder", "بتغيير لونها", "بتغيير سرعتها", "بتغيير اتجاهها"],
+      "correct": "بتغيير حجم كيس Swim bladder"
+    },
+    {
+      "q": "لماذا يطفو الزيت على الماء؟",
+      "options": [" لأن كثافة الزيت أقل", " لأن كثافة الزيت أكثر", " لأن لونه فاتح", " لأنه ساخن"],
+      "correct": " لأن كثافة الزيت أقل"
+    },
+    {
+      "q": "أي سائل يسبب قوة طفو أكبر؟",
+      "options": ["السائل الأعلى كثافة", "السائل الأقل كثافة", "السائل الأكثر برودة", "السائل الأكثر سخونة"],
+      "correct": "السائل الأعلى كثافة"
+    },
+    {
+      "q": "لماذا يستخدم المبتدئ إطاراً مطاطياً؟",
+      "options": [" لزيادة قوة الطفو", "لتقليل الوزن", "لتحسين المظهر", "لزيادة السرعة"],
+      "correct": " لزيادة قوة الطفو"
+    },
+    {
+      "q": "لماذا يطفو الحديد على الزئبق؟",
+      "options": [" لأن كثافة الحديد أقل من كثافة الزئبق", " لأن كثافة الحديد أعلى", " لأن الزئبق سام", " لأن الحديد ثقيل"],
+      "correct": " لأن كثافة الحديد أقل من كثافة الزئبق"
+    },
+    {
+      "q": "ما سبب طفو علبة الدايت؟",
+      "options": [" لأن كثافتها أقل من الماء", " لأنها خفيفة الوزن", " لأنها صغيرة الحجم", " لأنها تحتوي على هواء"],
+      "correct": " لأن كثافتها أقل من الماء"
+    }
+  ],
+  "diamond": [
+    {
+      "q": "اكتب معادلة الضغط.",
+      "options": ["P = F/A", "P = A/F", "P = F * A", "P = F + A"],
+      "correct": "P = F/A"
+    },
+    {
+      "q": "ما قيمة 1 atm بالباسكال؟",
+      "options": ["101325 Pa", "1000 Pa", "10132.5 Pa", "760 Pa"],
+      "correct": "101325 Pa"
+    },
+    {
+      "q": "احسب الضغط إذا كانت F=50N و A=2m².",
+      "options": ["25 Pa", "100 Pa", "0.04 Pa", "52 Pa"],
+      "correct": "25 Pa"
+    },
+    {
+      "q": "إذا كان وزن الشخص 585 N ومساحة قدميه 450 cm²، فما الضغط؟",
+      "options": ["1.3 N/cm²", "13 N/cm²", "0.13 N/cm²", "130 N/cm²"],
+      "correct": "1.3 N/cm²"
+    },
+    {
+      "q": "كيف يتغير الضغط عندما يقف الشخص على قدم واحدة؟",
+      "options": [" يزيد", " يقل", " يبقى ثابتاً", " يتناقص"],
+      "correct": " يزيد"
+    },
+    {
+      "q": "ما هو الضغط عند نقطة على عمق 10m في الماء (كثافة الماء 1000 kg/m³، g=10 m/s²)?",
+      "options": ["100000 Pa", "10000 Pa", "1000 Pa", "10 Pa"],
+      "correct": "100000 Pa"
+    },
+    {
+      "q": "قارن بين ضغط الماء والنفط على نفس العمق.",
+      "options": ["ضغط الماء أكبر لأن كثافته أعلى", "ضغط النفط أكبر", "متساويان", "يعتمد على اللون"],
+      "correct": "ضغط الماء أكبر لأن كثافته أعلى"
+    },
+    {
+      "q": "لماذا يكون اندفاع الماء من الثقب (a) مساوياً لاندفاعه من الثقب (c) في التجربة؟",
+      "options": ["لأنهما على نفس المستوى الأفقي", "لأنهما بنفس الحجم", "لأن الماء بنفس الكثافة", "لأن الهواء متساو"],
+      "correct": "لأنهما على نفس المستوى الأفقي"
+    },
+    {
+      "q": "اكتب معادلة ضغط السائل.",
+      "options": ["P = ρ g h", "P = ρ / h", "P = g / h", "P = ρ h / g"],
+      "correct": "P = ρ g h"
+    },
+    {
+      "q": "ما معنى الرمز ρ في معادلة ضغط السائل؟",
+      "options": ["الكثافة", "العمق", "التسارع", "الحجم"],
+      "correct": "الكثافة"
+    },
+    {
+      "q": "ما معنى الرمز h في معادلة ضغط السائل؟",
+      "options": ["العمق", "الكثافة", "التسارع", "الضغط"],
+      "correct": "العمق"
+    },
+    {
+      "q": "إذا كان ضغط سائل عند نقطة 640 Pa وعند نقطة أخرى 800 Pa، فما السبب؟",
+      "options": ["اختلاف العمق أو الكثافة", "اختلاف اللون", "اختلاف الطعم", "اختلاف الشكل"],
+      "correct": "اختلاف العمق أو الكثافة"
+    },
+    {
+      "q": "كيف يؤثر تسخين الغاز على ضغطه؟",
+      "options": [" يزيد الضغط", " يقل الضغط", " لا يؤثر", " يتغير عشوائياً"],
+      "correct": " يزيد الضغط"
+    },
+    {
+      "q": "لماذا توضع البخاخات في مكان بارد؟",
+      "options": [" لمنع زيادة الضغط", "لتحسين الطعم", "لتحسين اللون", "لتقليل الكثافة"],
+      "correct": " لمنع زيادة الضغط"
+    },
+    {
+      "q": "ما مقدار قوة الطفو إذا كان الوزن في الهواء 20N وفي الماء 14N؟",
+      "options": ["6N", "34N", "20N", "14N"],
+      "correct": "6N"
+    },
+    {
+      "q": "ما حجم الماء المزاح إذا كان وزن الجسم 20N وقوة الطفو 6N؟",
+      "options": ["0.0006 m³ (تقريباً)", "0.006 m³", "0.06 m³", "0.6 m³"],
+      "correct": "0.0006 m³ (تقريباً)"
+    },
+    {
+      "q": "إذا كان وزن الجسم في الهواء 9.5N وفي الماء 7.5N، فما قوة الطفو؟",
+      "options": ["2N", "17N", "9.5N", "7.5N"],
+      "correct": "2N"
+    },
+    {
+      "q": "كثافة الجسم = 800 kg/m³، كثافة الماء = 1000 kg/m³. ماذا سيحدث؟",
+      "options": [" يطفو", " يغطس", " يتعلق", " ينكسر"],
+      "correct": " يطفو"
+    },
+    {
+      "q": "كثافة الجسم = 1200 kg/m³، كثافة الماء = 1000 kg/m³. ماذا سيحدث؟",
+      "options": [" يغطس", " يطفو", " يتعلق", " ينكسر"],
+      "correct": " يغطس"
+    },
+    {
+      "q": "كيف تجعل البيضة تطفو؟",
+      "options": ["بزيادة كثافة الماء بالملح", "بتقليل كثافة الماء", "بتسخين الماء", "تبريد الماء"],
+      "correct": "بزيادة كثافة الماء بالملح"
+    },
+    {
+      "q": "ما أقصى عمق للغواصات؟",
+      "options": ["حوالي 6500m", "650m", "65m", "6.5m"],
+      "correct": "حوالي 6500m"
+    },
+    {
+      "q": "لماذا تحتاج الغواصات هياكل قوية؟",
+      "options": [" لتحمل ضغط الماء العالي", "لمقاومة الصدأ", "لتحمل الحرارة", "لزيادة السرعة"],
+      "correct": " لتحمل ضغط الماء العالي"
+    },
+    {
+      "q": "ما سبب تضاعف حجم فقاعات الهواء وهي تصعد؟",
+      "options": [" لانخفاض الضغط", " لزيادة الضغط", " لانخفاض الحرارة", " لزيادة الحرارة"],
+      "correct": " لانخفاض الضغط"
+    },
+    {
+      "q": "لماذا توضع حشوة الأسنان عريضة؟",
+      "options": [" لتقليل الضغط على اللثة", " لزيادة الضغط", " لتحسين المظهر", " لتقليل التكلفة"],
+      "correct": " لتقليل الضغط على اللثة"
+    },
+    {
+      "q": "ما هو 'الوزن الظاهري' للجسم المغمور؟",
+      "options": ["الوزن الحقيقي - قوة الطفو", "الوزن الحقيقي + قوة الطفو", "قوة الطفو فقط", "الوزن الحقيقي فقط"],
+      "correct": "الوزن الحقيقي - قوة الطفو"
+    },
+    {
+      "q": "ما الذي يحدد إذا كان الجسم سيطفو أم يغطس؟",
+      "options": ["كثافة الجسم مقارنة بكثافة المائع", "كتلة الجسم", "شكل الجسم", "لون الجسم"],
+      "correct": "كثافة الجسم مقارنة بكثافة المائع"
+    },
+    {
+      "q": "اكتب صيغة مبدأ أرخميدس.",
+      "options": ["F_b = ρ_fluid * g * V_displaced", "F_b = m * g", "F_b = ρ * V", "F_b = P * A"],
+      "correct": "F_b = ρ_fluid * g * V_displaced"
+    },
+    {
+      "q": "ما الذي لا يعتمد عليه ضغط السائل على قاعدة الإناء؟",
+      "options": ["شكل الإناء", "كثافة السائل", "ارتفاع السائل", "عجلة الجاذبية"],
+      "correct": "شكل الإناء"
+    },
+    {
+      "q": "أي مما يلي ليس مائعاً؟",
+      "options": ["الثلج", "الماء", "البخار", "الأكسجين"],
+      "correct": "الثلج"
+    },
+    {
+      "q": "ما الفائدة من ثقبين لتفريغ علبة مغلقة؟",
+      "options": [" لدخول الهواء وتعويض الضغط", " لخروج السائل بسرعة", " لتنظيف العلبة", " لتحسين المظهر"],
+      "correct": " لدخول الهواء وتعويض الضغط"
+    },
+    {
+      "q": "ماذا يحدث للبالون في الثلاجة؟",
+      "options": ["ينكمش", "يتمدد", "ينفجر", "يبقى كما هو"],
+      "correct": "ينكمش"
+    },
+    {
+      "q": "ماذا يحدث للبالون في الشمس؟",
+      "options": ["يتمدد", "ينكمش", "ينفجر", "يبقى كما هو"],
+      "correct": "يتمدد"
+    },
+    {
+      "q": "ما هو الضغط عند قاع إناء الماء؟",
+      "options": ["يعتمد على ارتفاع عمود الماء", "يعتمد على شكل الإناء", "يساوي الصفر", "ثابت دائماً"],
+      "correct": "يعتمد على ارتفاع عمود الماء"
+    }
+  ]
+},
+                // نهاية أسئلة الفصل الثالث
+                // بداية أسئلة الفصل الرابع
+                {
+  "id": 4,
+  "silver": [
+    {
+      "q": "ما هي الوحدة الأساسية في بناء جسم الإنسان؟",
+      "options": ["الخلية", "الذرة", "الجزيء", "البروتين"],
+      "correct": "الخلية"
+    },
+    {
+      "q": "ما هو مفهوم الحرارة؟",
+      "options": ["درجة سخونة الجسم", "طاقة تنتقل من الجسم الساخن إلى البارد", "حركة الجسيمات", "الطاقة المخزنة في الجسم"],
+      "correct": "طاقة تنتقل من الجسم الساخن إلى البارد"
+    },
+    {
+      "q": "ما هو الاتزان الحراري؟",
+      "options": ["تساوي كتلة الجسمين", "تساوي درجة حرارة جسمين متلامسين", "توقف انتقال الحرارة", "تساوي حجم الجسمين"],
+      "correct": "تساوي درجة حرارة جسمين متلامسين"
+    },
+    {
+      "q": "ماذا يحدث عندما يكتسب الجسم طاقة حرارية؟",
+      "options": ["تنخفض درجة حرارته", "تزداد كتلته", "ترتفع درجة حرارته", "يقل حجمه"],
+      "correct": "ترتفع درجة حرارته"
+    },
+    {
+      "q": "ما هي درجة حرارة انجماد الماء بالمقياس السيليزي؟",
+      "options": ["100°C", "0°C", "273°C", "32°C"],
+      "correct": "0°C"
+    },
+    {
+      "q": "ما هي درجة حرارة غليان الماء بالمقياس السيليزي؟",
+      "options": ["0°C", "100°C", "273°C", "373°C"],
+      "correct": "100°C"
+    },
+    {
+      "q": "ما هو المحرار؟",
+      "options": ["جهاز قياس الكتلة", "جهاز قياس الحرارة", "جهاز قياس الضغط", "جهاز قياس الحجم"],
+      "correct": "جهاز قياس الحرارة"
+    },
+    {
+      "q": "ما السائل المستخدم في بعض المحارير؟",
+      "options": ["الماء", "الزئبق", "الزيت", "البنزين"],
+      "correct": "الزئبق"
+    },
+    {
+      "q": "كم تساوي 25°C بوحدة كلفن؟",
+      "options": ["248K", "298K", "273K", "323K"],
+      "correct": "298K"
+    },
+    {
+      "q": "ما هي العلاقة بين درجة الحرارة والطاقة الحركية؟",
+      "options": ["علاقة عكسية", "لا توجد علاقة", "علاقة طردية", "علاقة تربيعية"],
+      "correct": "علاقة طردية"
+    },
+    {
+      "q": "ما الذي يحدث عند وضع جسم ساخن في ماء بارد؟",
+      "options": ["يسخن الماء ويبرد الجسم", "يسخن الجسم ويبرد الماء", "يبقى كل منهما على حاله", "يزداد ضغط الماء"],
+      "correct": "يسخن الماء ويبرد الجسم"
+    },
+    {
+      "q": "ما هي المواد الجيدة التوصيل للحرارة؟",
+      "options": ["الخشب", "البلاستيك", "المعادن", "الهواء"],
+      "correct": "المعادن"
+    },
+    {
+      "q": "ما هي المواد الرديئة التوصيل للحرارة؟",
+      "options": ["الفضة", "النحاس", "الحديد", "الخشب"],
+      "correct": "الخشب"
+    },
+    {
+      "q": "ما هي طريقة انتقال الحرارة في المعادن؟",
+      "options": ["الحمل", "الإشعاع", "التوصيل", "التبخر"],
+      "correct": "التوصيل"
+    },
+    {
+      "q": "ما هي العوازل الحرارية؟",
+      "options": ["المواد التي توصل الحرارة جيداً", "المواد التي لا توصل الحرارة جيداً", "المواد التي تمتص الحرارة", "المواد التي تنبعث منها الحرارة"],
+      "correct": "المواد التي لا توصل الحرارة جيداً"
+    },
+    {
+      "q": "ما هو نسيم البحر؟",
+      "options": ["هواء بارد يهب من البحر إلى اليابسة", "هواء ساخن يهب من اليابسة إلى البحر", "هواء بارد يهب من اليابسة إلى البحر", "هواء ساخن يهب من البحر إلى اليابسة"],
+      "correct": "هواء بارد يهب من البحر إلى اليابسة"
+    },
+    {
+      "q": "متى يحدث نسيم البحر؟",
+      "options": ["ليلًا", "نهارًا", "شتاءً", "صيفًا"],
+      "correct": "نهارًا"
+    },
+    {
+      "q": "ما هو نسيم البر؟",
+      "options": ["هواء بارد يهب من البحر إلى اليابسة", "هواء ساخن يهب من اليابسة إلى البحر", "هواء بارد يهب من اليابسة إلى البحر", "هواء ساخن يهب من البحر إلى اليابسة"],
+      "correct": "هواء بارد يهب من اليابسة إلى البحر"
+    },
+    {
+      "q": "متى يحدث نسيم البر؟",
+      "options": ["نهارًا", "ليلًا", "صباحًا", "مساءً"],
+      "correct": "ليلًا"
+    },
+    {
+      "q": "ما هي طريقة انتقال الحرارة في الفراغ؟",
+      "options": ["التوصيل", "الحمل", "الإشعاع", "التبخر"],
+      "correct": "الإشعاع"
+    },
+    {
+      "q": "كيف تنتقل حرارة الشمس إلى الأرض؟",
+      "options": ["بالتوصيل", "بالحمل", "بالإشعاع", "بالتبخر"],
+      "correct": "بالإشعاع"
+    },
+    {
+      "q": "ما هي الموجات الكهرومغناطيسية؟",
+      "options": ["طريقة انتقال الحرارة بالتوصيل", "طريقة انتقال الحرارة بالحمل", "طريقة انتقال الطاقة كما في الإشعاع", "طريقة انتقال الصوت"],
+      "correct": "طريقة انتقال الطاقة كما في الإشعاع"
+    },
+    {
+      "q": "لماذا توضع مكيفات الهواء قرب السقف؟",
+      "options": ["لتبريد الهواء الساخن الصاعد", "لتسخين الهواء البارد", "لتبريد الهواء البارد", "لتحريك الهواء"],
+      "correct": "لتبريد الهواء الساخن الصاعد"
+    },
+    {
+      "q": "ما هو تيار الحمل؟",
+      "options": ["انتقال الحرارة بتماس الأجسام", "انتقال الحرارة بموجات كهرومغناطيسية", "انتقال الحرارة بحركة الجزيئات", "انتقال الحرارة بالاهتزازات"],
+      "correct": "انتقال الحرارة بحركة الجزيئات"
+    },
+    {
+      "q": "أين يحدث تيار الحمل؟",
+      "options": ["في المواد الصلبة فقط", "في السوائل والغازات فقط", "في الفراغ", "في جميع المواد"],
+      "correct": "في السوائل والغازات فقط"
+    },
+    {
+      "q": "ما سبب ارتفاع الهواء الساخن؟",
+      "options": ["كثافته أعلى", "كثافته أقل", "كتلته أكبر", "كتلته أقل"],
+      "correct": "كثافته أقل"
+    },
+    {
+      "q": "ما سبب هبوط الهواء البارد؟",
+      "options": ["كثافته أعلى", "كثافته أقل", "كتلته أكبر", "كتلته أقل"],
+      "correct": "كثافته أعلى"
+    },
+    {
+      "q": "ما هي الكثافة؟",
+      "options": ["كتلة الجسم", "حجم الجسم", "كتلة وحدة الحجم", "حجم وحدة الكتلة"],
+      "correct": "كتلة وحدة الحجم"
+    },
+    {
+      "q": "ماذا يحدث لكثافة الماء عند تسخينه؟",
+      "options": ["تزداد", "تقل", "تبقى ثابتة", "تتغير بشكل عشوائي"],
+      "correct": "تقل"
+    },
+    {
+      "q": "ما هو الغلاف الجوي؟",
+      "options": ["طبقة المياه حول الأرض", "طبقة الغازات حول الأرض", "طبقة الصخور حول الأرض", "طبقة النار حول الأرض"],
+      "correct": "طبقة الغازات حول الأرض"
+    },
+    {
+      "q": "ما هي وظيفة الغلاف الجوي؟",
+      "options": ["تبريد الأرض", "حبس الحرارة والحفاظ على دفء الأرض", "منع سقوط الأمطار", "زيادة برودة الأرض"],
+      "correct": "حبس الحرارة والحفاظ على دفء الأرض"
+    },
+    {
+      "q": "ما هي الغازات الدفيئة؟",
+      "options": ["غازات تسبب تبريد الأرض", "غازات تحبس الحرارة", "غازات تمنع تكون السحب", "غازات تزيد من برودة الأرض"],
+      "correct": "غازات تحبس الحرارة"
+    },
+    {
+      "q": "ما هو الترموس؟",
+      "options": ["جهاز قياس الحرارة", "وعاء لحفظ درجة حرارة المشروبات", "جهاز لتسخين الماء", "جهاز لتبريد الهواء"],
+      "correct": "وعاء لحفظ درجة حرارة المشروبات"
+    }
+  ],
+  "gold": [
+    {
+      "q": "ما هي طرق انتقال الحرارة الثلاث؟",
+      "options": ["التوصيل، الحمل، الاشعاع", "التبخر، التكاثف، التسامي", "الانصهار، التجمد، الغليان", "التمدد، الانكماش، الانتشار"],
+      "correct": "التوصيل، الحمل، الاشعاع"
+    },
+    {
+      "q": "ما الفرق بين الحرارة ودرجة الحرارة؟",
+      "options": ["الحرارة طاقة ودرجة الحرارة مقياس", "درجة الحرارة طاقة والحرارة مقياس", "لا فرق بينهما", "الحرارة للصلب ودرجة الحرارة للسائل"],
+      "correct": "الحرارة طاقة ودرجة الحرارة مقياس"
+    },
+    {
+      "q": "ما هي نقطة انجماد الماء في مقياس كلفن؟",
+      "options": ["0K", "273K", "100K", "373K"],
+      "correct": "273K"
+    },
+    {
+      "q": "ما هي نقطة غليان الماء في مقياس كلفن؟",
+      "options": ["273K", "373K", "100K", "0K"],
+      "correct": "373K"
+    },
+    {
+      "q": "كيف تنتقل الحرارة في المواد الصلبة؟",
+      "options": ["بالحمل فقط", "بالإشعاع فقط", "بالتوصيل أساساً", "بالتبخر"],
+      "correct": "بالتوصيل أساساً"
+    },
+    {
+      "q": "لماذا تعتبر المعادن موصلات جيدة للحرارة؟",
+      "options": ["لوجود إلكترونات حرة", "لأنها ثقيلة", "لأنها خفيفة", "لأنها لامعة"],
+      "correct": "لوجود إلكترونات حرة"
+    },
+    {
+      "q": "ما هو أفضل موصل للحرارة؟",
+      "options": ["الحديد", "النحاس", "الفضة", "الألمنيوم"],
+      "correct": "الفضة"
+    },
+    {
+      "q": "ما هي العوازل الحرارية الجيدة؟",
+      "options": ["المعادن", "الزجاج", "الخشب والصوف", "الماء"],
+      "correct": "الخشب والصوف"
+    },
+    {
+      "q": "كيف يحدث التوصيل الحراري؟",
+      "options": ["بانتقال الجزيئات نفسها", "باصطدام الجزيئات ونقل الطاقة", "بانتقال الموجات الكهرومغناطيسية", "بحركة تيارات المادة"],
+      "correct": "باصطدام الجزيئات ونقل الطاقة"
+    },
+    {
+      "q": "ما الذي يحدد سرعة انسياب الحرارة في المواد؟",
+      "options": ["لون المادة", "طبيعة المادة", "شكل المادة", "حجم المادة"],
+      "correct": "طبيعة المادة"
+    },
+    {
+      "q": "لماذا لا يحدث الحمل في المواد الصلبة؟",
+      "options": ["لأن جزيئاتها ثابتة في مواقعها", "لأن جزيئاتها تتحرك بحرية", "لأنها موصلة جيدة", "لأنها عازلة"],
+      "correct": "لأن جزيئاتها ثابتة في مواقعها"
+    },
+    {
+      "q": "ما الذي يسبب حركة تيارات الحمل في السوائل؟",
+      "options": ["الاختلاف في الكثافة", "الاختلاف في اللون", "الاختلاف في الشكل", "الاختلاف في الطعم"],
+      "correct": "الاختلاف في الكثافة"
+    },
+    {
+      "q": "كيف تنتقل الحرارة في السوائل والغازات؟",
+      "options": ["بالتوصيل فقط", "بالحمل أساساً", "بالإشعاع فقط", "بالتبخر"],
+      "correct": "بالحمل أساساً"
+    },
+    {
+      "q": "ما هي خاصية التمدد الحراري؟",
+      "options": ["زيادة الحجم بارتفاع الحرارة", "نقصان الحجم بارتفاع الحرارة", "ثبات الحجم مع الحرارة", "تغير اللون مع الحرارة"],
+      "correct": "زيادة الحجم بارتفاع الحرارة"
+    },
+    {
+      "q": "كيف يعمل المحرار الزئبقي؟",
+      "options": ["بتمدد الزئبق بالحرارة", "بتقلص الزئبق بالحرارة", "بتغير لون الزئبق", "بتبخر الزئبق"],
+      "correct": "بتمدد الزئبق بالحرارة"
+    },
+    {
+      "q": "ما مدى تدريج المحرار الطبي؟",
+      "options": ["0-100°C", "20-80°C", "35-42°C", "50-150°C"],
+      "correct": "35-42°C"
+    },
+    {
+      "q": "ما هي أنواع المحارير؟",
+      "options": ["زئبقية وكحولية فقط", "رقمية فقط", "زئبقية وكحولية ورقمية", "زجاجية فقط"],
+      "correct": "زئبقية وكحولية ورقمية"
+    },
+    {
+      "q": "كيف تنتقل الحرارة في الفراغ؟",
+      "options": ["بالتوصيل", "بالحمل", "بالإشعاع", "لا تنتقل في الفراغ"],
+      "correct": "بالإشعاع"
+    },
+    {
+      "q": "ما هي الأشعة تحت الحمراء؟",
+      "options": ["موجات كهرومغناطيسية حرارية", "موجات صوتية", "موجات مائية", "موجات ضوئية مرئية"],
+      "correct": "موجات كهرومغناطيسية حرارية"
+    },
+    {
+      "q": "لماذا يحبس الغلاف الجوي الحرارة؟",
+      "options": ["بسبب الغازات الدفيئة", "بسبب الأكسجين فقط", "بسبب النيتروجين فقط", "بسبب بخار الماء فقط"],
+      "correct": "بسبب الغازات الدفيئة"
+    },
+    {
+      "q": "ما هي الغازات الدفيئة؟",
+      "options": ["الأكسجين والنيتروجين", "ثاني أكسيد الكربون وبخار الماء", "الهيدروجين والهيليوم", "الأرجون والنيون"],
+      "correct": "ثاني أكسيد الكربون وبخار الماء"
+    },
+    {
+      "q": "ما هو تأثير زيادة الغازات الدفيئة؟",
+      "options": ["تبريد الأرض", "احتباس الحرارة وسخونة الأرض", "تقلص الغلاف الجوي", "زيادة الأمطار"],
+      "correct": "احتباس الحرارة وسخونة الأرض"
+    },
+    {
+      "q": "كيف يعمل الترموس؟",
+      "options": ["بوجود فراغ يمنع انتقال الحرارة", "بوجود معدن موصل", "بوجود سائل ساخن", "بوجود غازات دفيئة"],
+      "correct": "بوجود فراغ يمنع انتقال الحرارة"
+    },
+    {
+      "q": "لماذا يستخدم الصوف للتدفئة؟",
+      "options": ["لأنه موصل جيد", "لأنه عازل جيد", "لأنه رخيص", "لأنه خفيف"],
+      "correct": "لأنه عازل جيد"
+    },
+    {
+      "q": "ما الذي يسبب حركة الرياح؟",
+      "options": ["تيارات الحمل", "الإشعاع الشمسي", "التوصيل الحراري", "التبخر"],
+      "correct": "تيارات الحمل"
+    },
+    {
+      "q": "كيف تتكون الأعاصير؟",
+      "options": ["بسبب التيارات الهوائية الصاعدة", "بسبب البرودة", "بسبب الثلوج", "بسبب الجفاف"],
+      "correct": "بسبب التيارات الهوائية الصاعدة"
+    },
+    {
+      "q": "ما هو الضغط الجوي؟",
+      "options": ["وزن عمود الهواء", "حجم الهواء", "كثافة الهواء", "حرارة الهواء"],
+      "correct": "وزن عمود الهواء"
+    },
+    {
+      "q": "ما العلاقة بين الضغط وحركة الهواء؟",
+      "options": ["يتحرك الهواء من الضغط المرتفع إلى المنخفض", "يتحرك الهواء من الضغط المنخفض إلى المرتفع", "لا توجد علاقة", "يتحرك الهواء بشكل عشوائي"],
+      "correct": "يتحرك الهواء من الضغط المرتفع إلى المنخفض"
+    },
+    {
+      "q": "ما هي منطقة الضغط المنخفض؟",
+      "options": ["منطقة هواء بارد", "منطقة هواء ساخن", "منطقة ماطرة", "منطقة جافة"],
+      "correct": "منطقة هواء ساخن"
+    },
+    {
+      "q": "ما هي منطقة الضغط المرتفع؟",
+      "options": ["منطقة هواء ساخن", "منطقة هواء بارد", "منطقة رطبة", "منطقة عاصفة"],
+      "correct": "منطقة هواء بارد"
+    },
+    {
+      "q": "كيف تؤثر تيارات الحمل في الطقس؟",
+      "options": ["تسبب حركة الرياح والأعاصير", "تسبب سقوط الثلوج", "تسبب الجفاف", "تسبب البرودة"],
+      "correct": "تسبب حركة الرياح والأعاصير"
+    },
+    {
+      "q": "ما هو مصدر الطاقة الرئيس للأرض؟",
+      "options": ["القمر", "النجوم", "الشمس", "باطن الأرض"],
+      "correct": "الشمس"
+    }
+  ],
+  "diamond": [
+    {
+      "q": "ما هي الصيغة الرياضية للتحويل من سيليزي إلى كلفن؟",
+      "options": ["K = °C + 273", "K = °C - 273", "K = °C × 273", "K = °C ÷ 273"],
+      "correct": "K = °C + 273"
+    },
+    {
+      "q": "إذا كانت درجة الحرارة 50°C، فكم تساوي بالكلفن؟",
+      "options": ["223K", "323K", "373K", "423K"],
+      "correct": "323K"
+    },
+    {
+      "q": "إذا كانت درجة الحرارة 300K، فكم تساوي بالسيليزي؟",
+      "options": ["27°C", "73°C", "100°C", "273°C"],
+      "correct": "27°C"
+    },
+    {
+      "q": "ما هي درجة حرارة الجسم البشري الطبيعية بالسيليزي؟",
+      "options": ["37°C", "40°C", "30°C", "25°C"],
+      "correct": "37°C"
+    },
+    {
+      "q": "ما هي درجة حرارة الغرفة العادية بالسيليزي؟",
+      "options": ["0°C", "20°C", "37°C", "100°C"],
+      "correct": "20°C"
+    },
+    {
+      "q": "لماذا يشعر المريض ببرودة سماعة الطبيب؟",
+      "options": ["لأنها مصنوعة من معدن موصل", "لأنها مصنوعة من بلاستيك", "لأنها صغيرة", "لأنها ثقيلة"],
+      "correct": "لأنها مصنوعة من معدن موصل"
+    },
+    {
+      "q": "ما الذي يحدث عندما يتلامس جسمان مختلفان في درجة الحرارة؟",
+      "options": ["تنتقل الحرارة من الساخن إلى البارد", "تنتقل الحرارة من البارد إلى الساخن", "لا يحدث انتقال حرارة", "ينصهر الجسم البارد"],
+      "correct": "تنتقل الحرارة من الساخن إلى البارد"
+    },
+    {
+      "q": "ما هي حالة الاتزان الحراري؟",
+      "options": ["عندما تتساوى كتلة الجسمين", "عندما تتساوى درجة حرارة الجسمين", "عندما يتوقف انتقال الحرارة", "عندما يتبخر أحد الجسمين"],
+      "correct": "عندما تتساوى درجة حرارة الجسمين"
+    },
+    {
+      "q": "كيف تنتقل الحرارة في الإشعاع؟",
+      "options": ["بتماس الأجسام", "بحركة الجزيئات", "بموجات كهرومغناطيسية", "بالاصطدامات"],
+      "correct": "بموجات كهرومغناطيسية"
+    },
+    {
+      "q": "ما الفرق بين التوصيل والحمل؟",
+      "options": ["التوصيل ينتقل بالجزيئات والحمل بالتماس", "التوصيل ينتقل بالتماس والحمل بحركة الجزيئات", "كلاهما ينتقل بالتماس", "كلاهما ينتقل بحركة الجزيئات"],
+      "correct": "التوصيل ينتقل بالتماس والحمل بحركة الجزيئات"
+    },
+    {
+      "q": "لماذا يرتفع الهواء الساخن؟",
+      "options": ["لأن كثافته تقل", "لأن كثافته تزيد", "لأن كتلته تزيد", "لأن كتلته تقل"],
+      "correct": "لأن كثافته تقل"
+    },
+    {
+      "q": "لماذا يهبط الهواء البارد؟",
+      "options": ["لأن كثافته تزيد", "لأن كثافته تقل", "لأن كتلته تقل", "لأن كتلته تزيد"],
+      "correct": "لأن كثافته تزيد"
+    },
+    {
+      "q": "ما هو سبب حدوث نسيم البحر؟",
+      "options": ["تبرد اليابسة أسرع من البحر", "يسخن البحر أسرع من اليابسة", "تسخن اليابسة أسرع من البحر", "يتبخر ماء البحر"],
+      "correct": "تسخن اليابسة أسرع من البحر"
+    },
+    {
+      "q": "ما هو سبب حدوث نسيم البر؟",
+      "options": ["تسخن اليابسة أسرع من البحر", "تبرد اليابسة أسرع من البحر", "يسخن البحر أسرع من اليابسة", "يتبخر ماء البحر"],
+      "correct": "تبرد اليابسة أسرع من البحر"
+    },
+    {
+      "q": "كيف يحافظ الصوف على دفء الجسم؟",
+      "options": ["بكونه موصلاً جيداً", "بكونه عازلاً جيداً", "بامتصاص الحرارة", "بانبعاث الحرارة"],
+      "correct": "بكونه عازلاً جيداً"
+    },
+    {
+      "q": "ما هي الفراغات في الصوف؟",
+      "options": ["تحتوي على هواء عازل", "تحتوي على ماء", "تحتوي على معادن", "تحتوي على غازات سامة"],
+      "correct": "تحتوي على هواء عازل"
+    },
+    {
+      "q": "ما هو الضغط الجوي الاعتيادي؟",
+      "options": ["1atm", "2atm", "0.5atm", "3atm"],
+      "correct": "1atm"
+    },
+    {
+      "q": "ما هو مستوى سطح البحر؟",
+      "options": ["النقطة المرجعية للضغط الجوي", "أعلى نقطة على الأرض", "أدنى نقطة على الأرض", "منتصف المحيط"],
+      "correct": "النقطة المرجعية للضغط الجوي"
+    },
+    {
+      "q": "لماذا يغلي الماء عند 100°C؟",
+      "options": ["لأنها نقطة غليانه تحت الضغط الاعتيادي", "لأنها نقطة تجمده", "لأنها درجة حرارة الغرفة", "لأنها درجة حرارة الجسم"],
+      "correct": "لأنها نقطة غليانه تحت الضغط الاعتيادي"
+    },
+    {
+      "q": "ماذا يحدث إذا غلي الماء عند 102°C؟",
+      "options": ["يكون الماء نقيًا", "يكون الماء مالحًا", "يكون الضغط غير اعتيادي", "يكون الماء باردًا"],
+      "correct": "يكون الضغط غير اعتيادي"
+    },
+    {
+      "q": "ما هو تأثير الضغط على نقطة الغليان؟",
+      "options": ["يزيد الضغط نقطة الغليان", "يقلل الضغط نقطة الغليان", "لا يؤثر الضغط", "يغير لون الماء"],
+      "correct": "يزيد الضغط نقطة الغليان"
+    },
+    {
+      "q": "كيف تنتقل الحرارة في المعادن؟",
+      "options": ["بالإلكترونات الحرة", "بحركة الذرات", "بموجات كهرومغناطيسية", "بتبخر الإلكترونات"],
+      "correct": "بالإلكترونات الحرة"
+    },
+    {
+      "q": "ما هي الإلكترونات الحرة؟",
+      "options": ["إلكترونات تتحرك في الفراغ", "إلكترونات مرتبطة بالنواة", "إلكترونات تتحرك بحرية في المعدن", "إلكترونات ثابتة"],
+      "correct": "إلكترونات تتحرك بحرية في المعدن"
+    },
+    {
+      "q": "ما هو أفضل عازل حراري؟",
+      "options": ["الفراغ", "المعدن", "الماء", "الزجاج"],
+      "correct": "الفراغ"
+    },
+    {
+      "q": "لماذا الفراغ عازل جيد؟",
+      "options": ["لعدم وجود جزيئات لنقل الحرارة", "لوجود جزيئات كثيرة", "لأنه بارد", "لأنه ساخن"],
+      "correct": "لعدم وجود جزيئات لنقل الحرارة"
+    },
+    {
+      "q": "ما هي أنواع الموجات الكهرومغناطيسية؟",
+      "options": ["الضوء والأشعة تحت الحمراء", "الصوت فقط", "الحرارة فقط", "الماء فقط"],
+      "correct": "الضوء والأشعة تحت الحمراء"
+    },
+    {
+      "q": "كيف تصل أشعة الشمس إلى الأرض؟",
+      "options": ["بالتوصيل", "بالحمل", "بالإشعاع", "بالتماس"],
+      "correct": "بالإشعاع"
+    },
+    {
+      "q": "ما هو البعد بين الشمس والأرض؟",
+      "options": ["150 مليون كم", "150 ألف كم", "15 مليون كم", "1.5 مليون كم"],
+      "correct": "150 مليون كم"
+    },
+    {
+      "q": "ما هو دور الغازات الدفيئة؟",
+      "options": ["تبريد الأرض", "تسخين الأرض", "حجب أشعة الشمس", "امتصاص الأشعة تحت الحمراء"],
+      "correct": "امتصاص الأشعة تحت الحمراء"
+    },
+    {
+      "q": "ما هو الاحتباس الحراري؟",
+      "options": ["تبريد الأرض", "زيادة حرارة الأرض due to غازات دفيئة", "تجمد الأرض", "تبخر المحيطات"],
+      "correct": "زيادة حرارة الأرض due to غازات دفيئة"
+    },
+    {
+      "q": "كيف يعمل المكيف؟",
+      "options": ["يبرد الهواء الساخن الصاعد", "يسخن الهواء البارد", "يحرك الهواء فقط", "يمتص الرطوبة"],
+      "correct": "يبرد الهواء الساخن الصاعد"
+    },
+    {
+      "q": "ما هو سبب تحرك غطاء القدر عند سلق الخضار؟",
+      "options": ["بخار الماء يزيد الضغط", "الهواء البارد يدخل", "الماء يتبخر", "الحرارة تنخفض"],
+      "correct": "بخار الماء يزيد الضغط"
+    },
+    {
+      "q": "ما هو مصدر حرارة باطن الأرض؟",
+      "options": ["الشمس", "القمر", "التحلل الإشعاعي", "الرياح"],
+      "correct": "التحلل الإشعاعي"
+    },
+    {
+      "q": "ما هي الطاقة الحرارية الجوفية؟",
+      "options": ["طاقة من الشمس", "طاقة من باطن الأرض", "طاقة من الرياح", "طاقة من الماء"],
+      "correct": "طاقة من باطن الأرض"
+    }
+  ]
+},
+                // نهاية أسئلة الفصل الرابع
+                // بداية أسئلة الفصل الخامس
+                {
+                    id: 5,
+                    "silver": [
+    {
+      "q": "ما سبب ترك فواصل بين قضبان سكك الحديد؟",
+      "options": ["لتجنب الانحناء بسبب التمدد الحراري", "لتقليل التكلفة", "لتسهيل الصيانة", "لتحسين المظهر"],
+      "correct": "لتجنب الانحناء بسبب التمدد الحراري"
+    },
+    {
+      "q": "ماذا يحدث للكرة المعدنية عند تسخينها؟",
+      "options": ["تتقلص", "تنصهر", "يذوب سطحها", "يتمدد حجمها"],
+      "correct": "يتمدد حجمها"
+    },
+    {
+      "q": "ما الذي يسبب تمدد المواد بالحرارة؟",
+      "options": ["زيادة الضغط", "زيادة الطاقة الحركية للجزيئات", "فقدان الكتلة", "تغير اللون"],
+      "correct": "زيادة الطاقة الحركية للجزيئات"
+    },
+    {
+      "q": "كيف تبدو أسلاك الكهرباء في فصل الصيف؟",
+      "options": ["مشدودة", "متدلية", "منكسرة", "ملتوية"],
+      "correct": "متدلية"
+    },
+    {
+      "q": "ما اسم الزيادة الحاصلة في طول الجسم الصلب؟",
+      "options": ["التمدد الحجمي", "التمدد السطحي", "التمدد الطولي", "التمدد الحراري"],
+      "correct": "التمدد الطولي"
+    },
+    {
+      "q": "ما العامل الذي لا يؤثر في التمدد الطولي؟",
+      "options": ["نوع المادة", "طول الجسم", "كتلة الجسم", "درجة الحرارة"],
+      "correct": "كتلة الجسم"
+    },
+    {
+      "q": "أي المواد تتمدد أكثر عند التسخين؟",
+      "options": ["الرصاص", "النحاس", "الحديد", "الألمنيوم"],
+      "correct": "الرصاص"
+    },
+    {
+      "q": "ما اسم الزيادة في مساحة سطح الجسم الصلب؟",
+      "options": ["التمدد الطولي", "التمدد الحجمي", "التمدد السطحي", "التمدد الحراري"],
+      "correct": "التمدد السطحي"
+    },
+    {
+      "q": "ماذا يحدث لحجم السائل عند ارتفاع درجة حرارته؟",
+      "options": ["يقل", "يثبت", "يزداد", "يتغير لونه"],
+      "correct": "يزداد"
+    },
+    {
+      "q": "أي السوائل يتمدد أكثر عند التسخين؟",
+      "options": ["الماء", "الزيت", "الكحول", "الزئبق"],
+      "correct": "الزيت"
+    },
+    {
+      "q": "ما حالة المادة التي تتمدد أكثر بالحرارة؟",
+      "options": ["الصلبة", "السائلة", "الغازية", "البلازما"],
+      "correct": "الغازية"
+    },
+    {
+      "q": "ماذا يحدث للماء عند انخفاض درجة حرارته أقل من 4°C؟",
+      "options": ["يتقلص", "يتمدد", "ينصهر", "يغلي"],
+      "correct": "يتمدد"
+    },
+    {
+      "q": "ما أهمية شذوذ الماء للحياة المائية؟",
+      "options": ["يحمي الكائنات تحت الجليد", "يزيد من كمية الأكسجين", "يقلل الملوحة", "يزيد الشفافية"],
+      "correct": "يحمي الكائنات تحت الجليد"
+    },
+    {
+      "q": "ما الخاصية التي تتميز بها الغازات عن السوائل؟",
+      "options": ["قوى جزيئية قوية", "قابلية الانتشار", "حجم ثابت", "شكل ثابت"],
+      "correct": "قابلية الانتشار"
+    },
+    {
+      "q": "ما العملية التي تتحول فيها المادة من صلب إلى سائل؟",
+      "options": ["التبخر", "الانصهار", "التكاثف", "التسامي"],
+      "correct": "الانصهار"
+    },
+    {
+      "q": "ما درجة انصهار الجليد تحت الضغط الجوي؟",
+      "options": ["0°C", "100°C", "4°C", "-10°C"],
+      "correct": "0°C"
+    },
+    {
+      "q": "هل الانصهار عملية ماصة أم باسطة للحرارة؟",
+      "options": ["ماصة", "باسطة", "لا تتأثر", "تعتمد على المادة"],
+      "correct": "ماصة"
+    },
+    {
+      "q": "ما العملية المعاكسة للانصهار؟",
+      "options": ["التبخر", "التكاثف", "الانجماد", "التسامي"],
+      "correct": "الانجماد"
+    },
+    {
+      "q": "ماذا تسمى كمية الحرارة اللازمة لصهر 1kg من المادة؟",
+      "options": ["الحرارة النوعية", "الحرارة الكامنة للانصهار", "الحرارة الكامنة للتبخر", "السعة الحرارية"],
+      "correct": "الحرارة الكامنة للانصهار"
+    },
+    {
+      "q": "ما العملية التي تتحول فيها المادة من سائل إلى غاز؟",
+      "options": ["الانصهار", "الانجماد", "التبخر", "التكاثف"],
+      "correct": "التبخر"
+    },
+    {
+      "q": "ما الفرق بين التبخر والغليان؟",
+      "options": ["التبخر عند سطح السائل فقط", "الغليان أبطأ", "التبخر يحتاج حرارة أكثر", "لا فرق"],
+      "correct": "التبخر عند سطح السائل فقط"
+    },
+    {
+      "q": "ما العامل الذي يزيد من سرعة التبخر؟",
+      "options": ["زيادة الضغط", "انخفاض الحرارة", "اتساع السطح", "زيادة الرطوبة"],
+      "correct": "اتساع السطح"
+    },
+    {
+      "q": "لماذا تجف الملابس بسرعة في الأيام المشمسة؟",
+      "options": ["انخفاض الرطوبة", "زيادة الضغط", "انخفاض الحرارة", "قلة الرياح"],
+      "correct": "انخفاض الرطوبة"
+    },
+    {
+      "q": "ما الحرارة الكامنة للتبخر؟",
+      "options": ["الحرارة اللازمة لرفع درجة الحرارة", "الحرارة اللازمة للتبخر عند نقطة الغليان", "الحرارة المنطلقة عند التكاثف", "الحرارة اللازمة للانصهار"],
+      "correct": "الحرارة اللازمة للتبخر عند نقطة الغليان"
+    },
+    {
+      "q": "ما العملية المعاكسة للتبخر؟",
+      "options": ["الانصهار", "الانجماد", "التكاثف", "التسامي"],
+      "correct": "التكاثف"
+    },
+    {
+      "q": "ماذا يحدث عندما يلامس بخار الماء سطحًا باردًا؟",
+      "options": ["ينصهر", "يتبخر", "يتكاثف", "يتسامى"],
+      "correct": "يتكاثف"
+    },
+    {
+      "q": "ما مثال على التسامي؟",
+      "options": ["ذوبان الثلج", "تجمد الماء", "تبخر الكحول", "تطاير الكافور"],
+      "correct": "تطاير الكافور"
+    },
+    {
+      "q": "كيف يعمل قدر الضغط؟",
+      "options": ["بخفض نقطة الغليان", "برفع نقطة الغليان", "بتبريد المحتويات", "بتقليل الضغط"],
+      "correct": "برفع نقطة الغليان"
+    },
+    {
+      "q": "ما درجة الغليان داخل قدر الضغط؟",
+      "options": ["100°C", "120°C", "80°C", "150°C"],
+      "correct": "120°C"
+    },
+    {
+      "q": "أين يقع مجمد الثلاجة؟",
+      "options": ["في الأسفل", "في الأعلى", "في الوسط", "في الجانب"],
+      "correct": "في الأعلى"
+    },
+    {
+      "q": "ما الغاز المستخدم في الثلاجات؟",
+      "options": ["الأكسجين", "الهيدروجين", "النيتروجين", "الفريون"],
+      "correct": "الفريون"
+    },
+    {
+      "q": "ما الذي يحدث للغاز عند ضغطه في الثلاجة؟",
+      "options": ["يسخن", "يبرد", "ينصهر", "يتبخر"],
+      "correct": "يسخن"
+    },
+    {
+      "q": "ما الذي يحدث للسائل عند تمدده فجأة في الثلاجة؟",
+      "options": ["يسخن", "يتبخر", "ينصهر", "يتكاثف"],
+      "correct": "يتبخر"
+    }
+  ],
+  "gold": [
+    {
+      "q": "ما التفسير العلمي لترك مسافات بين قطع الكونكريت؟",
+      "options": ["لتمددها بالحرارة", "لتقليل الوزن", "لتحسين المظهر", "لتسهيل التنظيف"],
+      "correct": "لتمددها بالحرارة"
+    },
+    {
+      "q": "لماذا لا تدخل الكرة الساخنة في الحلقة الباردة؟",
+      "options": ["لتقلصها", "لتمددها", "لتغير شكلها", "لانصهارها"],
+      "correct": "لتمددها"
+    },
+    {
+      "q": "ما السبب الرئيسي لتمدد المواد بالحرارة؟",
+      "options": ["زيادة المسافات بين الجزيئات", "تقليل الكتلة", "تغير اللون", "فقدان الطاقة"],
+      "correct": "زيادة المسافات بين الجزيئات"
+    },
+    {
+      "q": "كيف تختلف أسلاك الكهرباء بين الصيف والشتاء؟",
+      "options": ["مشدودة شتاءً ومتدلية صيفاً", "متدلية شتاءً ومشدودة صيفاً", "متساوية دائماً", "تنكسر شتاءً"],
+      "correct": "مشدودة شتاءً ومتدلية صيفاً"
+    },
+    {
+      "q": "ما الفرق بين التمدد الطولي والتمدد السطحي؟",
+      "options": ["الطول يزيد في بعد واحد والسطحي في بعدين", "السطحي أسرع", "الطولى للمواد الصلبة فقط", "لا فرق"],
+      "correct": "الطول يزيد في بعد واحد والسطحي في بعدين"
+    },
+    {
+      "q": "ما العوامل المؤثرة في التمدد الطولي؟",
+      "options": ["الطول، نوع المادة، درجة الحرارة", "الكتلة، الحجم، الشكل", "اللون، الكثافة، الصلابة", "الضغط، الرطوبة، الرياح"],
+      "correct": "الطول، نوع المادة، درجة الحرارة"
+    },
+    {
+      "q": "لماذا ينحني الشريط المعدني المكون من فلزين مختلفين عند التسخين؟",
+      "options": ["لاختلاف معامل تمددهما", "لانصهار أحدهما", "لتقلص أحدهما", "لتغير لونهما"],
+      "correct": "لاختلاف معامل تمددهما"
+    },
+    {
+      "q": "ما الذي يحدث لسطح الجسم الصلب عند التسخين؟",
+      "options": ["يتمدد في بعدين", "يتمدد في بعد واحد", "يتقلص", "ينصهر"],
+      "correct": "يتمدد في بعدين"
+    },
+    {
+      "q": "ما الفرق بين تمدد السوائل والغازات؟",
+      "options": ["الغازات تتمدد أكثر", "السوائل تتمدد أكثر", "يتمددان بالتساوي", "السوائل لا تتمدد"],
+      "correct": "الغازات تتمدد أكثر"
+    },
+    {
+      "q": "لماذا ينخفض مستوى الماء في الأنبوبة عند بدء التسخين؟",
+      "options": ["بسبب تمدد الدورق أولاً", "بسبب تبخر الماء", "بسبب تقلص الماء", "بسبب تسرب الماء"],
+      "correct": "بسبب تمدد الدورق أولاً"
+    },
+    {
+      "q": "ما السلوك الشاذ للماء بين 0°C و4°C؟",
+      "options": ["يتمدد بالتبريد", "يتقلص بالتبريد", "ينصهر", "يغلي"],
+      "correct": "يتمدد بالتبريد"
+    },
+    {
+      "q": "ما فائدة شذوذ الماء للكائنات الحية؟",
+      "options": ["يحافظ على الحياة تحت الجليد", "يزيد من كمية الغذاء", "يحسن الرؤية", "ينظم الحرارة"],
+      "correct": "يحافظ على الحياة تحت الجليد"
+    },
+    {
+      "q": "لماذا تملأ الغازات الوعاء المغلق؟",
+      "options": ["لقابلية الانتشار", "لثبات الحجم", "لثبات الشكل", "لضعف القوى الجزيئية"],
+      "correct": "لقابلية الانتشار"
+    },
+    {
+      "q": "ما الذي يحدث لطاقة الجسيمات عند الانصهار؟",
+      "options": ["تزداد", "تقل", "تثبت", "تتغير عشوائياً"],
+      "correct": "تزداد"
+    },
+    {
+      "q": "لماذا تثبت درجة الحرارة أثناء انصهار الجليد؟",
+      "options": ["لأن الحرارة تستخدم في كسر الروابط", "لأن الحرارة تضيع", "لأن الجليد لا يمتص حرارة", "لأن الماء بارد"],
+      "correct": "لأن الحرارة تستخدم في كسر الروابط"
+    },
+    {
+      "q": "ما الفرق بين الانصهار والانجماد من حيث الطاقة؟",
+      "options": ["الانصهار ماص والانجماد باعث", "كليهما ماص", "كليهما باعث", "الانجماد ماص والانصهار باعث"],
+      "correct": "الانصهار ماص والانجماد باعث"
+    },
+    {
+      "q": "كيف يؤثر الضغط على درجة الانصهار؟",
+      "options": ["يخفضها", "يرفعها", "لا يؤثر", "يغيرها عشوائياً"],
+      "correct": "يخفضها"
+    },
+    {
+      "q": "ما الفرق بين التبخر والغليان؟",
+      "options": ["التبخر عند أي درجة حرارة والغليان عند درجة محددة", "الغليان أسرع دائماً", "التبخر يحتاج طاقة أكثر", "الغليان على السطح فقط"],
+      "correct": "التبخر عند أي درجة حرارة والغليان عند درجة محددة"
+    },
+    {
+      "q": "ما العوامل التي تزيد من كمية التبخر؟",
+      "options": ["اتساع السطح، سرعة الرياح، ارتفاع الحرارة", "ضيق السطح، هدوء الرياح، انخفاض الحرارة", "زيادة الضغط، ارتفاع الرطوبة", "نوع الوعاء، لون السائل"],
+      "correct": "اتساع السطح، سرعة الرياح، ارتفاع الحرارة"
+    },
+    {
+      "q": "لماذا يتأخر جفاف الملابس في الأيام الرطبة؟",
+      "options": ["لزيادة بخار الماء في الهواء", "لانخفاض الحرارة", "لهدوء الرياح", "لزيادة الضغط"],
+      "correct": "لزيادة بخار الماء في الهواء"
+    },
+    {
+      "q": "ما مصدر الحرارة في عملية التبخر؟",
+      "options": ["الطاقة الحرارية المكتسبة", "الطاقة الضوئية", "الطاقة الصوتية", "الطاقة المغناطيسية"],
+      "correct": "الطاقة الحرارية المكتسبة"
+    },
+    {
+      "q": "ما الذي يحدث للبخار عند فقدانه الحرارة؟",
+      "options": ["يتكاثف", "يتبخر", "ينصهر", "يتسامى"],
+      "correct": "يتكاثف"
+    },
+    {
+      "q": "ما مثال واقعي على التكاثف؟",
+      "options": ["تشكل قطرات الندى", "ذوبان الثلج", "تبخر الماء", "انصهار الشمع"],
+      "correct": "تشكل قطرات الندى"
+    },
+    {
+      "q": "ما المادة التي تتحول من صلب إلى غاز مباشرة؟",
+      "options": ["الكافور", "الجليد", "الحديد", "الماء"],
+      "correct": "الكافور"
+    },
+    {
+      "q": "كيف يرفع قدر الضغط درجة الغليان؟",
+      "options": ["بزيادة الضغط", "بتقليل الضغط", "بتبريد المحتويات", "بإضافة مواد كيميائية"],
+      "correct": "بزيادة الضغط"
+    },
+    {
+      "q": "لماذا يجب تبريد قدر الضغط قبل فتحه؟",
+      "options": ["لتجنب انفجار البخار", "لتحسين الطعم", "لتقليل الوقت", "لتوفير الطاقة"],
+      "correct": "لتجنب انفجار البخار"
+    },
+    {
+      "q": "ما مبدأ عمل الثلاجة؟",
+      "options": ["تحويل الغاز إلى سائل وإطلاق الحرارة", "تسخين المحتويات", "امتصاص الضوء", "تحويل السائل إلى صلب"],
+      "correct": "تحويل الغاز إلى سائل وإطلاق الحرارة"
+    },
+    {
+      "q": "أين توجد الأنابيب المشعة للحرارة في الثلاجة؟",
+      "options": ["في الخلف", "في الأمام", "في الداخل", "في الأعلى"],
+      "correct": "في الخلف"
+    },
+    {
+      "q": "ما الذي يحدث عند تمدد سائل التبريد فجأة؟",
+      "options": ["يتبخر ويمتص الحرارة", "يسخن", "ينصهر", "يتكاثف"],
+      "correct": "يتبخر ويمتص الحرارة"
+    },
+    {
+      "q": "لماذا يوضع مجمد الثلاجة في الأعلى؟",
+      "options": ["لأن الهواء البارد أثقل فينزل", "لأن الهواء البارد أخف فيصعد", "لتوفير المساحة", "لتحسين المظهر"],
+      "correct": "لأن الهواء البارد أثقل فينزل"
+    },
+    {
+      "q": "كيف تحمي مبردات السيارات المحرك؟",
+      "options": ["بتبخر الماء وامتصاص الحرارة", "بتسخين الماء", "بتكاثف البخار", "بانصهار الثلج"],
+      "correct": "بتبخر الماء وامتصاص الحرارة"
+    },
+    {
+      "q": "ما الذي يحدد درجة غليان السائل؟",
+      "options": ["الضغط المسلط عليه", "لون السائل", "نوع الوعاء", "حجم السائل"],
+      "correct": "الضغط المسلط عليه"
+    }
+  ],
+  "diamond": [
+    {
+      "q": "ما التفسير الفيزيائي لتمدد الأجسام بالحرارة؟",
+      "options": ["زيادة الطاقة الحركية للجزيئات وزيادة المسافات البينية", "فقدان الكتلة", "تغير التركيب الكيميائي", "امتصاص الضوء"],
+      "correct": "زيادة الطاقة الحركية للجزيئات وزيادة المسافات البينية"
+    },
+    {
+      "q": "ما الفرق بين التمدد الطولي والسطحي والحجمي؟",
+      "options": ["الطولى: بعد واحد، السطحي: بعدين، الحجمي: ثلاثة أبعاد", "كلها نفس المعنى", "السطحي للمواد السائلة فقط", "الحجمي للغازات فقط"],
+      "correct": "الطولى: بعد واحد، السطحي: بعدين، الحجمي: ثلاثة أبعاد"
+    },
+    {
+      "q": "كيف يقارن معامل التمدد بين المواد المختلفة؟",
+      "options": ["يختلف لكل مادة ويعبر عن مقدار تمددها", "متماثل لجميع المواد", "يعتمد على اللون فقط", "لا يمكن قياسه"],
+      "correct": "يختلف لكل مادة ويعبر عن مقدار تمددها"
+    },
+    {
+      "q": "ما التطبيقات العملية لتمدد المواد الصلبة؟",
+      "options": ["تركيب قضبان السكك الحديدية بفواصل", "صناعة الأدوات الثابتة", "تجنب استخدام المعادن", "تقليل كفاءة الجسور"],
+      "correct": "تركيب قضبان السكك الحديدية بفواصل"
+    },
+    {
+      "q": "كيف يختلف تمدد الغازات عن السوائل والمواد الصلبة؟",
+      "options": ["يتمدد الغاز بشكل أكبر بسبب ضعف القوى الجزيئية", "يتمدد الصلب أكثر", "يتمدد السائل أكثر", "يتمددون بالتساوي"],
+      "correct": "يتمدد الغاز بشكل أكبر بسبب ضعف القوى الجزيئية"
+    },
+    {
+      "q": "ما التفسير العلمي لشذوذ الماء؟",
+      "options": ["يتمدد بين 0°C و4°C بسبب تركيب الجزيئات", "يتصرف كباقي السوائل", "ينكمش دائماً", "لا يتجمد أبداً"],
+      "correct": "يتمدد بين 0°C و4°C بسبب تركيب الجزيئات"
+    },
+    {
+      "q": "ما الآثار البيئية لشذوذ الماء؟",
+      "options": ["الحفاظ على الحياة المائية تحت الجليد", "القضاء على الكائنات البحرية", "زيادة ملوحة الماء", "تقليل الأكسجين"],
+      "correct": "الحفاظ على الحياة المائية تحت الجليد"
+    },
+    {
+      "q": "كيف ترتبط حالات المادة بالطاقة الحرارية؟",
+      "options": ["التحول بين الحالات يحتاج طاقة حرارية", "لا علاقة بينهما", "الطاقة تقلل من التحول", "الطرارة تثبت الحالة"],
+      "correct": "التحول بين الحالات يحتاج طاقة حرارية"
+    },
+    {
+      "q": "ما الفرق بين درجة الانصهار ودرجة الغليان؟",
+      "options": ["الانصهار: صلب إلى سائل، الغليان: سائل إلى غاز", "هما نفس الشيء", "الانصهار للغازات", "الغليان للصلبة"],
+      "correct": "الانصهار: صلب إلى سائل، الغليان: سائل إلى غاز"
+    },
+    {
+      "q": "لماذا يعد الانصهار تغيرًا ماصًا للحرارة؟",
+      "options": ["لأنه يمتص الطاقة لكسر الروابط", "لأنه يطلق الطاقة", "لأنه لا يتأثر بالطاقة", "لأنه يخزن البرودة"],
+      "correct": "لأنه يمتص الطاقة لكسر الروابط"
+    },
+    {
+      "q": "ما العلاقة بين الانصهار والانجماد؟",
+      "options": ["عمليتان عكسيتان عند نفس الدرجة", "نفس العملية", "الانجماد عند درجة أعلى", "الانصهار عند درجة أعلى"],
+      "correct": "عمليتان عكسيتان عند نفس الدرجة"
+    },
+    {
+      "q": "كيف يؤثر الضغط على درجة انصهار الجليد؟",
+      "options": ["يخفضها", "يرفعها", "لا يؤثر", "يغيرها عشوائياً"],
+      "correct": "يخفضها"
+    },
+    {
+      "q": "ما التطبيقات العملية للحرارة الكامنة للانصهار؟",
+      "options": ["تبريد المشروبات بالثلج", "تسخين الطعام", "إنارة المصابيح", "تشغيل المحركات"],
+      "correct": "تبريد المشروبات بالثلج"
+    },
+    {
+      "q": "ما الفرق الجوهري بين التبخر والغليان؟",
+      "options": ["التبخر سطحي والغليان في كل السائل", "الغليان أبطأ", "التبخر يحتاج حرارة أكثر", "الغليان لا يحتاج حرارة"],
+      "correct": "التبخر سطحي والغليان في كل السائل"
+    },
+    {
+      "q": "كيف تؤثر الرطوبة على عملية التبخر؟",
+      "options": ["تقلل منه", "تزيد منه", "لا تؤثر", "توقفها تماماً"],
+      "correct": "تقلل منه"
+    },
+    {
+      "q": "ما الدور الذي تلعبه الرياح في التبخر؟",
+      "options": ["تزيده بإزالة البخار المشبع", "تقلله", "توقف التبخر", "تغير لون السائل"],
+      "correct": "تزيده بإزالة البخار المشبع"
+    },
+    {
+      "q": "ما الأهمية البيولوجية للحرارة الكامنة للتبخر؟",
+      "options": ["تبريد أجسام الكائنات الحية بالعرق", "تسخين الجسم", "تثبيت درجة الحرارة", "زيادة الوزن"],
+      "correct": "تبريد أجسام الكائنات الحية بالعرق"
+    },
+    {
+      "q": "كيف يرتبط التكاثف بدورة الماء في الطبيعة؟",
+      "options": ["يتحول البخار إلى ماء ليشكل الغيوم والمطر", "يتبخر الماء من الأرض", "ينصهر الجليد", "يتسامى الثلج"],
+      "correct": "يتحول البخار إلى ماء ليشكل الغيوم والمطر"
+    },
+    {
+      "q": "ما الشروط اللازمة لحدوث التسامي؟",
+      "options": ["تحول المادة من صلب إلى غاز مباشرة", "وجود وسط سائل", "درجات حرارة مرتفعة جداً", "ضغط عالٍ"],
+      "correct": "تحول المادة من صلب إلى غاز مباشرة"
+    },
+    {
+      "q": "كيف يستفاد من التسامي في الحياة العملية؟",
+      "options": ["في صناعة المعطرات والمطهرات", "في تبريد المشروبات", "في طهي الطعام", "في إنارة المنازل"],
+      "correct": "في صناعة المعطرات والمطهرات"
+    },
+    {
+      "q": "ما المبدأ الفيزيائي لقدر الضغط؟",
+      "options": ["زيادة الضغط ترفع نقطة الغليان", "تقليل الضغط يرفع نقطة الغليان", "تغيير لون الطعام", "تبريد المحتويات"],
+      "correct": "زيادة الضغط ترفع نقطة الغليان"
+    },
+    {
+      "q": "ما المخاطر المحتملة لفتح قدر الضغط ساخنًا؟",
+      "options": ["انفجار بسبب تحرر البخار فجأة", "تسرب الطعام", "فقدان الطعم", "تبريد سريع"],
+      "correct": "انفجار بسبب تحرر البخار فجأة"
+    },
+    {
+      "q": "كيف تعمل دورة التبريد في الثلاجة؟",
+      "options": ["ضغط الغاز فيسخن، ثم إطلاق الحرارة فيتكاثف، ثم تمدده فيتبخر ويمتص الحرارة", "تسخين المحتويات مباشرة", "تبريد بالماء", "استخدام الثلج الجاف"],
+      "correct": "ضغط الغاز فيسخن، ثم إطلاق الحرارة فيتكاثف، ثم تمدده فيتبخر ويمتص الحرارة"
+    },
+    {
+      "q": "ما وظيفة الضاغط (الكومبرسير) في الثلاجة؟",
+      "options": ["ضغط غاز التبريد", "تبريد الغاز", "تسخين الطعام", "إنارة الثلاجة"],
+      "correct": "ضغط غاز التبريد"
+    },
+    {
+      "q": "أين تحدث عملية امتصاص الحرارة في الثلاجة؟",
+      "options": ["داخل الثلاجة حيث يتبخر سائل التبريد", "في الخارج حيث يتكاثف الغاز", "في الضاغط", "في المصباح"],
+      "correct": "داخل الثلاجة حيث يتبخر سائل التبريد"
+    },
+    {
+      "q": "ما الدور الذي تلعبه أنابيب التكاثف خلف الثلاجة؟",
+      "options": ["إطلاق الحرارة إلى الجو", "امتصاص الحرارة", "تبريد الهواء", "تنقية الهواء"],
+      "correct": "إطلاق الحرارة إلى الجو"
+    },
+    {
+      "q": "كيف يتم التحكم بدرجة الحرارة داخل الثلاجة؟",
+      "options": ["بمنظم حرارة يتحكم في عمل الضاغط", "بفتح الباب", "بإضافة ثلج", "بتغيير لون الثلاجة"],
+      "correct": "بمنظم حرارة يتحكم في عمل الضاغط"
+    },
+    {
+      "q": "ما المواد التي تستخدم في أنظمة التبريد؟",
+      "options": ["غازات قابلة للتحول بين الحالات بسهولة مثل الفريون", "الماء فقط", "الزيوت", "المواد الصلبة"],
+      "correct": "غازات قابلة للتحول بين الحالات بسهولة مثل الفريون"
+    },
+    {
+      "q": "ما الآثار البيئية لبعض غازات التبريد؟",
+      "options": ["تأثيرها على طبقة الأوزون", "تلوث الماء", "تزيد من خصوبة التربة", "تحسن جودة الهواء"],
+      "correct": "تأثيرها على طبقة الأوزون"
+    },
+    {
+      "q": "كيف يمكن تحسين كفاءة الثلاجة؟",
+      "options": ["ضمان إحكام إغلاق الباب", "فتح الباب frequently", "وضعها تحت الشمس", "ملؤها فوق السعة"],
+      "correct": "ضمان إحكام إغلاق الباب"
+    },
+    {
+      "q": "ما التحديات في تبريد الأماكن الكبيرة؟",
+      "options": ["الحاجة إلى طاقة كبيرة ودورات تبريد معقدة", "صعوبة صنع الثلج", "قلة الغازات", "انخفاض الحرارة الخارجية"],
+      "correct": "الحاجة إلى طاقة كبيرة ودورات تبريد معقدة"
+    },
+    {
+      "q": "كيف تطورت تقنيات التبريد عبر التاريخ؟",
+      "options": ["من استخدام الثلج الطبيعي إلى الثلاجات الكهربائية", "بقت كما هي", "من الكهرباء إلى الثلج", "لم تتطور"],
+      "correct": "من استخدام الثلج الطبيعي إلى الثلاجات الكهربائية"
+    },
+    {
+      "q": "ما المستقبل المتوقع لتقنيات التبريد؟",
+      "options": ["التركيز على مواد صديقة للبيئة وكفاءة أعلى", "العودة للطرق البدائية", "التوقف عن التبريد", "استخدام الماء فقط"],
+      "correct": "التركيز على مواد صديقة للبيئة وكفاءة أعلى"
+    }
+  ]
+},
+                // نهاية أسئلة الفصل الخامس
+                // بداية أسئلة الفصل السادس
+                {
+                    id: 6,
+                    silver: [
+                        { q: "ما هو أسرع حيوان على وجه الأرض؟", options: ["الغزال", "الفهد", "الأسد", "الحصان"], correct: "الفهد" }
+                    ],
+                    gold: [
+                        { q: "ما هو الكوكب الذي يشتهر بحلقاته؟", options: ["المشتري", "زحل", "نبتون", "أورانوس"], correct: "زحل" }
+                    ],
+                    diamond: [
+                        { q: "ما هي المدينة التي يقع فيها برج إيفل؟", options: ["لندن", "روما", "باريس", "برلين"], correct: "باريس" }
+                    ]
+                },
+                // نهاية أسئلة الفصل السادس
+                // بداية أسئلة الفصل السابع
+                {
+                    id: 7,
+                    silver: [
+                        { q: "ما هو أكبر صحراء حارة في العالم؟", options: ["صحراء غوبي", "الصحراء الكبرى", "صحراء أتاكاما", "صحراء موهافي"], correct: "الصحراء الكبرى" }
+                    ],
+                    gold: [
+                        { q: "ما هي عاصمة روسيا؟", options: ["كييف", "سان بطرسبرج", "موسكو", "فارنا"], correct: "موسكو" }
+                    ],
+                    diamond: [
+                        { q: "من هو أول رئيس للولايات المتحدة الأمريكية؟", options: ["توماس جيفرسون", "جورج واشنطن", "أبراهام لينكولن", "جون آدامز"], correct: "جورج واشنطن" }
+                    ]
+                },
+                // نهاية أسئلة الفصل السابع
+                // بداية أسئلة الفصل الثامن
+                {
+                    id: 8,
+                    silver: [
+                        { q: "ما هو أكبر محيط في العالم؟", options: ["المحيط الهندي", "المحيط الأطلسي", "المحيط الهادئ", "المحيط المتجمد الجنوبي"], correct: "المحيط الهادئ" }
+                    ],
+                    gold: [
+                        { q: "ما هو أكبر حيوان بري على وجه الأرض؟", options: ["الفيل الأفريقي", "الزرافة", "وحيد القرن", "الدب البني"], correct: "الفيل الأفريقي" }
+                    ],
+                    diamond: [
+                        { q: "من هو مؤلف رواية 'البؤساء'؟", options: ["فيكتور هوغو", "تشارلز ديكنز", "ليو تولستوي", "ويليام شكسبير"], correct: "فيكتور هوغو" }
+                    ]
+                },
+                // نهاية أسئلة الفصل الثامن
+                // بداية أسئلة الفصل التاسع
+                {
+                    id: 9,
+                    silver: [
+                        { q: "ما هي عاصمة البرازيل؟", options: ["ريو دي جانيرو", "ساو باولو", "برازيليا", "ليما"], correct: "برازيليا" }
+                    ],
+                    gold: [
+                        { q: "ما هو العنصر الكيميائي الذي يرمز له بالرمز Au؟", options: ["الفضة", "الذهب", "النحاس", "الحديد"], correct: "الذهب" }
+                    ],
+                    diamond: [
+                        { q: "ما هو الحيوان الذي يمكنه أن يعيش بدون رأس لأسابيع؟", options: ["الضفدع", "الصرصور", "السحلية", "النمل"], correct: "الصرصور" }
+                    ]
+                },
+                // نهاية أسئلة الفصل التاسع
+                // بداية أسئلة الفصل العاشر
+                {
+                    id: 10,
+                    silver: [
+                        { q: "ما هو أقرب نجم إلى الأرض بعد الشمس؟", options: ["الشعرى اليمانية", "ألفا سنتوري", "القوس", "الدبران"], correct: "ألفا سنتوري" }
+                    ],
+                    gold: [
+                        { q: "ما هي عاصمة اليونان؟", options: ["أثينا", "روما", "برلين", "فيينا"], correct: "أثينا" }
+                    ],
+                    diamond: [
+                        { q: "ما هي أكبر جزيرة في العالم؟", options: ["مدغشقر", "جرينلاند", "بورنيو", "نيو غينيا"], correct: "جرينلاند" }
+                    ]
+                }
+                // نهاية أسئلة الفصل العاشر
+            ];
+
+            let questions = {};
+
+            const playSound = (audioElement) => {
+                if (soundsEnabled) {
+                    audioElement.play();
+                }
+            };
+
+            const showMessageModal = (message) => {
+                modalMessage.textContent = message;
+                messageModal.style.display = "block";
+            };
+
+            window.hideMessageModal = () => {
+                messageModal.style.display = "none";
+            };
+
+            window.hideLifelineModal = () => {
+                lifelineModal.style.display = "none";
+            };
+            
+            const showRandomSurprise = (callback) => {
+                const availableIndices = surpriseContent.map((_, i) => i).filter(i => !usedSurpriseContentIndices.has(i));
+                if (availableIndices.length === 0) {
+                    usedSurpriseContentIndices.clear();
+                    availableIndices.push(...surpriseContent.map((_, i) => i));
+                }
+
+                const randomIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+                const selectedContent = surpriseContent[randomIndex];
+                usedSurpriseContentIndices.add(randomIndex);
+
+                surpriseContentEl.innerHTML = '';
+                if (selectedContent.type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = selectedContent.image;
+                    img.alt = selectedContent.content;
+                    img.className = "rounded-lg mb-4 max-w-full h-auto";
+                    surpriseContentEl.appendChild(img);
+                    const p = document.createElement('p');
+                    p.textContent = selectedContent.content;
+                    surpriseContentEl.appendChild(p);
+                } else if (selectedContent.type === 'story') {
+                    const h3 = document.createElement('h3');
+                    h3.textContent = selectedContent.title;
+                    h3.className = "text-2xl font-bold mb-2";
+                    surpriseContentEl.appendChild(h3);
+                    const p = document.createElement('p');
+                    p.textContent = selectedContent.content;
+                    surpriseContentEl.appendChild(p);
+                }
+                else {
+                    const p = document.createElement('p');
+                    p.textContent = selectedContent.content;
+                    surpriseContentEl.appendChild(p);
+                }
+                
+                surpriseModal.style.display = "block";
+                window.hideSurpriseModal = () => {
+                    surpriseModal.style.display = "none";
+                    if (callback) {
+                        callback();
+                    }
+                };
+            };
+
+            soundToggleBtn.onclick = () => {
+                soundsEnabled = !soundsEnabled;
+                soundToggleBtn.textContent = soundsEnabled ? 'إيقاف الصوت' : 'تشغيل الصوت';
+                if (!soundsEnabled) {
+                    soundCorrect.pause();
+                    soundIncorrect.pause();
+                    soundTransition.pause();
+                }
+            };
+
+            const shuffleArray = (array) => {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            };
+
+            const getQuestionsForStage = () => {
+                const allQuestions = questions[currentStage];
+                const availableQuestions = allQuestions.filter((q, index) => !questionsUsed.has(currentStage + index));
+                
+                if (availableQuestions.length === 0) {
+                    questionsUsed = new Set();
+                    return shuffleArray(allQuestions).slice(0, stages[currentStage].questionsCount);
+                } else if (availableQuestions.length < stages[currentStage].questionsCount) {
+                    questionsUsed = new Set();
+                    return shuffleArray(allQuestions).slice(0, stages[currentStage].questionsCount);
+                }
+                
+                return shuffleArray(availableQuestions).slice(0, stages[currentStage].questionsCount);
+            };
+
+            window.startGame = () => {
+                if (!currentChapterId) {
+                    showMessageModal("الرجاء اختيار فصل أولاً!");
+                    return;
+                }
+                if (questions.silver.length === 0 && questions.gold.length === 0 && questions.diamond.length === 0) {
+                    showMessageModal("لا توجد أسئلة لهذا الفصل. يرجى تحميل ملف JSON.");
+                    return;
+                }
+                currentStage = 'silver';
+                totalScore = 0;
+                wrongAttempts = 0;
+                questionsUsed = new Set();
+                showStageIntro();
+            };
+
+            window.startTrueFalseGame = () => {
+                if (!currentChapterId) {
+                    showMessageModal("الرجاء اختيار فصل أولاً!");
+                    return;
+                }
+                
+                const allQuestions = [
+                    ...questions.silver.map(q => ({ ...q, stage: 'silver' })),
+                    ...questions.gold.map(q => ({ ...q, stage: 'gold' })),
+                    ...questions.diamond.map(q => ({ ...q, stage: 'diamond' }))
+                ];
+
+                if (allQuestions.length === 0) {
+                    showMessageModal("لا توجد أسئلة لهذا الفصل. يرجى تحميل ملف JSON.");
+                    return;
+                }
+                
+                trueFalseScore = 0;
+                trueFalseIndex = 0;
+                currentTrueFalseQuestions = [];
+                
+                allQuestions.forEach(q => {
+                    const isTrue = Math.random() < 0.5;
+                    let statement = q.q;
+                    let answer = isTrue;
+
+                    if (isTrue) {
+                        statement = q.q.includes("ما هي") || q.q.includes("ما هو") || q.q.includes("من هو") ? q.q.replace(/ما هي|ما هو|من هو/g, '') + " " + q.correct : q.q + " " + q.correct;
+                    } else {
+                        const wrongOptions = q.options.filter(opt => opt !== q.correct);
+                        if (wrongOptions.length > 0) {
+                            const wrongAnswer = wrongOptions[Math.floor(Math.random() * wrongOptions.length)];
+                            statement = q.q.includes("ما هي") || q.q.includes("ما هو") || q.q.includes("من هو") ? q.q.replace(/ما هي|ما هو|من هو/g, '') + " " + wrongAnswer : q.q + " " + wrongAnswer;
+                        } else {
+                            statement = `هل ${q.q}؟ الجواب خطأ.`;
+                        }
+                    }
+
+                    currentTrueFalseQuestions.push({
+                        statement: statement,
+                        isCorrect: isTrue,
+                        originalQuestion: q
+                    });
+                });
+
+                shuffleArray(currentTrueFalseQuestions);
+                
+                generateTrueFalseQuestion();
+            };
+
+            window.startPuzzleGame = () => {
+                if (!currentChapterId) {
+                    showMessageModal("الرجاء اختيار فصل أولاً!");
+                    return;
+                }
+                
+                const allQuestions = [
+                    ...questions.silver.map(q => ({ ...q, stage: 'silver' })),
+                    ...questions.gold.map(q => ({ ...q, stage: 'gold' })),
+                    ...questions.diamond.map(q => ({ ...q, stage: 'diamond' }))
+                ];
+                
+                if (allQuestions.length < 3) {
+                    showMessageModal("يجب أن يحتوي الفصل على 3 أسئلة على الأقل لبدء هذه المسابقة.");
+                    return;
+                }
+                
+                puzzleLevel = 1;
+                puzzleQuestions = shuffleArray(allQuestions).slice(0, puzzleLevel);
+                puzzleScore = 0;
+                answeredQuestionIndices = new Set();
+                currentUsedButtons = [];
+                generatePuzzleGame();
+            };
+            
+            const getPuzzleAnswerLength = (answer) => {
+                if (!answer) return 0;
+                return answer.replace(/\s/g, '').length;
+            };
+            
+            const advancePuzzleLevel = () => {
+                puzzleLevel++;
+                if (puzzleLevel > 3) {
+                    showPuzzleScore();
+                } else {
+                    const allQuestions = [
+                        ...questions.silver,
+                        ...questions.gold,
+                        ...questions.diamond
+                    ];
+                    
+                    puzzleQuestions = shuffleArray(allQuestions).slice(0, puzzleLevel);
+                    answeredQuestionIndices = new Set();
+                    currentUsedButtons = [];
+                    generatePuzzleGame();
+                }
+            };
+
+
+            window.generatePuzzleGame = () => {
+                app.innerHTML = `
+                    <div class="flex flex-col items-center w-full p-8 puzzle-game-container">
+                        <div class="flex flex-col md:flex-row justify-between w-full mb-6">
+                            <div class="flex flex-col items-center justify-center space-y-2 mb-4 md:mb-0">
+                                <span class="text-xl font-bold text-gray-400">عدد حروف الجواب</span>
+                                <div id="answer-lengths" class="flex flex-col items-center space-y-2">
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end space-y-2">
+                                <span class="text-xl font-bold text-gray-400">الأسئلة</span>
+                                <div id="question-list" class="space-y-2 text-right">
+                                    ${puzzleQuestions.map((q, i) => `
+                                        <p class="text-lg text-white" id="q-${i}">
+                                            ${i + 1}. ${q.q}
+                                        </p>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex w-full mt-4 items-center justify-center space-x-4">
+                            <button id="check-btn" class="check-btn">تحقق</button>
+                            <input type="text" id="user-input" readonly placeholder="اكتب إجابتك هنا" class="puzzle-answer-box w-full max-w-lg">
+                        </div>
+
+                        <div class="flex w-full justify-center space-x-4 mt-2">
+                            <button id="undo-btn" class="btn-undo bg-gray-500 hover:bg-gray-600">تراجع</button>
+                            <button id="space-btn" class="space-btn">مسافة</button>
+                        </div>
+                        
+                        <div id="segments-container" class="segments-container">
+                        </div>
+
+                        <p id="message-area" class="text-red-400 mt-4 font-bold"></p>
+
+                        <button class="btn-back mt-6 bg-gray-600 hover:bg-gray-700" onclick="showChapterSelection()">العودة إلى الفصول</button>
+                    </div>
+                `;
+
+                const segmentsContainer = document.getElementById('segments-container');
+                let allSegments = [];
+                puzzleQuestions.forEach(q => {
+                    const words = q.correct.split(' ');
+                    words.forEach(word => {
+                        allSegments.push(...generateRandomSegments(word));
+                    });
+                });
+                
+                shuffleArray(allSegments).forEach((segment, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'letter-btn';
+                    btn.textContent = segment;
+                    btn.dataset.index = index;
+                    segmentsContainer.appendChild(btn);
+                });
+
+                const userInput = document.getElementById('user-input');
+                const letterBtns = segmentsContainer.querySelectorAll('.letter-btn');
+
+                letterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        userInput.value += btn.textContent;
+                        btn.classList.add('used');
+                        currentUsedButtons.push(btn);
+                    });
+                });
+
+                document.getElementById('check-btn').onclick = checkPuzzleAnswers;
+                document.getElementById('undo-btn').onclick = undoLastMove;
+                document.getElementById('space-btn').onclick = () => {
+                    userInput.value += ' ';
+                };
+                updatePuzzleUI();
+            };
+            
+            window.undoLastMove = () => {
+                if (currentUsedButtons.length > 0) {
+                    const lastUsed = currentUsedButtons.pop();
+                    const userInput = document.getElementById('user-input');
+                    userInput.value = userInput.value.slice(0, -lastUsed.textContent.length);
+                    lastUsed.classList.remove('used');
+                }
+            };
+
+            const resetPuzzleButtons = () => {
+                currentUsedButtons.forEach(btn => btn.classList.remove('used'));
+                currentUsedButtons = [];
+            };
+
+            const generateRandomSegments = (word) => {
+                if (!word) return [];
+                const segments = [];
+                let i = 0;
+                while (i < word.length) {
+                    const segmentLength = Math.min(Math.floor(Math.random() * 3) + 1, word.length - i);
+                    segments.push(word.substring(i, i + segmentLength));
+                    i += segmentLength;
+                }
+                return segments;
+            };
+
+            const updatePuzzleUI = () => {
+                const answerLengthsEl = document.getElementById('answer-lengths');
+                answerLengthsEl.innerHTML = '';
+                puzzleQuestions.forEach((q, i) => {
+                    const el = document.createElement('div');
+                    el.className = 'status-box';
+                    if (answeredQuestionIndices.has(i)) {
+                        el.textContent = "صح";
+                        el.classList.add('correct');
+                        el.classList.remove('incorrect');
+                    } else {
+                        el.textContent = getPuzzleAnswerLength(q.correct);
+                        el.classList.remove('correct');
+                        el.classList.remove('incorrect');
+                    }
+                    answerLengthsEl.appendChild(el);
+                });
+            };
+
+            const checkPuzzleAnswers = () => {
+                const userInput = document.getElementById('user-input');
+                const messageArea = document.getElementById('message-area');
+                
+                const trimmedInput = userInput.value.trim();
+                
+                let matchedIndex = -1;
+
+                puzzleQuestions.forEach((q, i) => {
+                    if (trimmedInput === q.correct && !answeredQuestionIndices.has(i)) {
+                        matchedIndex = i;
+                    }
+                });
+                
+                userInput.value = "";
+                
+                if (matchedIndex !== -1) {
+                    puzzleScore += 100;
+                    answeredQuestionIndices.add(matchedIndex);
+                    playSound(soundCorrect);
+                    messageArea.textContent = "إجابة صحيحة!";
+                    messageArea.className = "text-green-400 mt-4 font-bold";
+                    
+                    updatePuzzleUI();
+                    
+                    currentUsedButtons.forEach(btn => btn.classList.add('used'));
+                    currentUsedButtons = [];
+                    
+                    if (answeredQuestionIndices.size === puzzleQuestions.length) {
+                        showMessageModal("أحسنت! جميع الإجابات صحيحة! سيتم الانتقال للمرحلة التالية.");
+                        setTimeout(advancePuzzleLevel, 2000);
+                    }
+                } else {
+                    playSound(soundIncorrect);
+                    messageArea.textContent = "إجابة خاطئة. حاول مرة أخرى.";
+                    messageArea.className = "text-red-400 mt-4 font-bold";
+                    resetPuzzleButtons();
+                }
+            };
+            
+            window.showPuzzleScore = () => {
+                app.innerHTML = `
+                    <div class="flex flex-col items-center p-8 bg-gray-800 rounded-lg text-center">
+                        <div class="stage-title">النتيجة النهائية</div>
+                        <p class="text-xl mt-4">مجموع نقاطك في وضع تركيب الكلمات: <span class="text-3xl font-bold text-yellow-400">${puzzleScore}</span></p>
+                        <button class="btn-restart mt-6" onclick="showChapterSelection()">العب مرة أخرى</button>
+                    </div>
+                `;
+                app.className = `container stage-silver`;
+            };
+
+
+            window.generateTrueFalseQuestion = () => {
+                if (trueFalseIndex >= currentTrueFalseQuestions.length) {
+                    showTrueFalseScore();
+                    return;
+                }
+                
+                const q = currentTrueFalseQuestions[trueFalseIndex];
+                
+                app.innerHTML = `
+                    <div class="flex flex-col items-center p-8 w-full">
+                        <h1 class="text-2xl font-bold mb-4">صح أم خطأ</h1>
+                        <p class="text-lg text-gray-400 mb-2">السؤال ${trueFalseIndex + 1} من ${currentTrueFalseQuestions.length}</p>
+                        <div class="p-6 rounded-lg shadow-md w-full bg-gray-800 text-right mb-6">
+                            <p class="text-xl font-semibold text-white">${q.statement}</p>
+                        </div>
+                        <div class="flex justify-center w-full space-x-4">
+                            <button class="btn-start bg-green-600 hover:bg-green-700" onclick="handleTrueFalseAnswer(true)">صح</button>
+                            <button class="btn-start bg-red-600 hover:bg-red-700" onclick="handleTrueFalseAnswer(false)">خطأ</button>
+                        </div>
+                        <p class="text-xl mt-4">النقاط: ${trueFalseScore}</p>
+                        <button class="btn-back mt-6 bg-gray-600 hover:bg-gray-700" onclick="showChapterSelection()">العودة إلى الفصول</button>
+                    </div>
+                `;
+            };
+
+            window.handleTrueFalseAnswer = (userAnswer) => {
+                const q = currentTrueFalseQuestions[trueFalseIndex];
+                
+                const isCorrectAnswer = (userAnswer === q.isCorrect);
+
+                if (isCorrectAnswer) {
+                    trueFalseScore += 100;
+                    playSound(soundCorrect);
+                    showMessageModal("إجابة صحيحة! أحسنت.");
+                } else {
+                    playSound(soundIncorrect);
+                    showMessageModal("إجابة خاطئة. حاول مرة أخرى!");
+                }
+                
+                trueFalseIndex++;
+                setTimeout(() => {
+                    hideMessageModal();
+                    generateTrueFalseQuestion();
+                }, 1500);
+            };
+
+            window.showTrueFalseScore = () => {
+                app.innerHTML = `
+                    <div class="flex flex-col items-center p-8 bg-gray-800 rounded-lg text-center">
+                        <div class="stage-title">النتيجة النهائية</div>
+                        <p class="text-xl mt-4">مجموع نقاطك في وضع صح/خطأ: <span class="text-3xl font-bold text-yellow-400">${trueFalseScore}</span></p>
+                        <button class="btn-restart mt-6" onclick="showChapterSelection()">العب مرة أخرى</button>
+                    </div>
+                `;
+                app.className = `container stage-silver`;
+            };
+
+            window.showStageIntro = () => {
+                playSound(soundTransition);
+                const stageData = stages[currentStage];
+                app.innerHTML = `
+                    <div class="flex flex-col items-center p-8 bg-gray-800 rounded-lg">
+                        <div class="stage-title intro-text-silver">${stageData.title}</div>
+                        <p class="text-lg text-center mt-4 intro-desc-silver">
+                            سيتم طرح ${stageData.questionsCount} أسئلة في هذه المرحلة. كل سؤال صحيح يضيف ${stageData.points} نقطة. لديك ${stageData.time} ثانية للإجابة.
+                        </p>
+                        <button class="btn-start mt-6" onclick="startCurrentStage()">ابدأ التحدي</button>
+                    </div>
+                `;
+                app.className = `container ${stageData.className}`;
+            };
+
+            window.startCurrentStage = () => {
+                currentQuestionSet = getQuestionsForStage();
+                let currentQuestionIndex = 0;
+
+                const displayQuestion = () => {
+                    if (currentQuestionIndex >= currentQuestionSet.length) {
+                        endStage();
+                        return;
+                    }
+
+                    const questionData = currentQuestionSet[currentQuestionIndex];
+                    const shuffledOptions = shuffleArray([...questionData.options]);
+                    
+                    app.innerHTML = `
+                        <div class="game-info">
+                            <span class="info-item">النقاط: ${totalScore}</span>
+                            <span class="info-item">السؤال ${currentQuestionIndex + 1} من ${currentQuestionSet.length}</span>
+                            <span class="info-item">محاولات خاطئة: ${wrongAttempts}/3</span>
+                        </div>
+                        <div id="timer" class="timer"></div>
+                        <div class="question-text">${questionData.q}</div>
+                        <div class="flex flex-col w-full space-y-4">
+                            ${shuffledOptions.map(option => `
+                                <button class="btn-option" data-answer="${option}">${option}</button>
+                            `).join('')}
+                        </div>
+                        <button class="btn-back mt-6 bg-gray-600 hover:bg-gray-700" onclick="showChapterSelection()">العودة إلى الفصول</button>
+                    </div>
+                `;
+                
+                const timerElement = document.getElementById('timer');
+                let timeLeft = stages[currentStage].time;
+                timerElement.textContent = `الوقت: ${timeLeft}`;
+                
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerElement.textContent = `الوقت: ${timeLeft}`;
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        handleAnswer(null, questionData); 
+                    }
+                }, 1000);
+
+                document.querySelectorAll('.btn-option').forEach(button => {
+                    button.onclick = (event) => handleAnswer(event.target.dataset.answer, questionData);
+                });
+            };
+
+            const handleAnswer = (userAnswer, questionData) => {
+                clearInterval(timerInterval);
+                const isCorrect = userAnswer === questionData.correct;
+                const buttons = document.querySelectorAll('.btn-option');
+                
+                buttons.forEach(button => {
+                    if (button.dataset.answer === questionData.correct) {
+                        button.classList.add('correct');
+                    } else if (button.dataset.answer === userAnswer) {
+                        button.classList.add('incorrect');
+                    }
+                    button.disabled = true;
+                });
+                
+                if (isCorrect) {
+                    totalScore += stages[currentStage].points;
+                    playSound(soundCorrect);
+                } else {
+                    wrongAttempts++;
+                    playSound(soundIncorrect);
+                }
+                
+                if(wrongAttempts >= 3) {
+                    setTimeout(() => {
+                        showMessageModal('للأسف، لقد استنفدت عدد المحاولات المتاحة. سيتم إعادة اللعبة بأسئلة جديدة.');
+                        wrongAttempts = 0;
+                        setTimeout(startGame, 2000);
+                    }, 1000);
+                    return;
+                }
+
+                const questionIndex = questions[currentStage].findIndex(q => q.q === questionData.q);
+                questionsUsed.add(currentStage + questionIndex);
+
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < currentQuestionSet.length) {
+                        displayQuestion();
+                    } else {
+                        endStage();
+                    }
+                }, 2000);
+            };
+
+            window.endStage = () => {
+                const proceed = () => {
+                    if (currentStage === 'silver') {
+                        currentStage = 'gold';
+                        showStageIntro();
+                    } else if (currentStage === 'gold') {
+                        currentStage = 'diamond';
+                        showStageIntro();
+                    } else {
+                        showFinalScore();
+                    }
+                };
+                showRandomSurprise(proceed);
+            };
+
+            displayQuestion();
+        };
+
+        window.showFinalScore = () => {
+            app.innerHTML = `
+                <div class="flex flex-col items-center p-8 bg-gray-800 rounded-lg text-center">
+                    <div class="stage-title">النتيجة النهائية</div>
+                    <p class="text-xl mt-4">مجموع نقاطك هو: <span class="text-3xl font-bold text-yellow-400">${totalScore}</span></p>
+                    <button class="btn-restart mt-6" onclick="showChapterSelection()">العب مرة أخرى</button>
+                </div>
+            `;
+            app.className = `container stage-silver`;
+        };
+
+        window.showChapterSelection = () => {
+            clearInterval(timerInterval);
+            currentChapterId = null;
+            app.innerHTML = `
+                <div class="flex flex-col items-center w-full p-8">
+                    <div class="flex items-center space-x-2 text-center mb-4">
+                        <span class="text-4xl" style="color:#FFD700;">★</span>
+                        <h1 class="text-4xl font-bold text-blue-500">الموسوعة التعليمية في فيزياء الاول متوسط</h1>
+                        <span class="text-4xl" style="color:#FFD700;">★</span>
+                    </div>
+                    <h1 class="text-4xl font-bold mb-4">اختر فصلاً للعب</h1>
+                    <div class="chapter-grid">
+                        ${chapters.map(chapter => `
+                            <div class="chapter-card chapter-card-${chapter.id}" onclick="selectChapter(${chapter.id})">
+                                ${chapter.name}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            app.className = `container`;
+        };
+
+        window.selectChapter = (chapterId) => {
+            currentChapterId = chapterId;
+            loadQuestionsForChapter(chapterId);
+            const chapterName = chapters.find(c => c.id === chapterId).name;
+            app.innerHTML = `
+                <div class="flex flex-col items-center p-8 bg-gray-800 rounded-lg">
+                    <h1 class="text-4xl font-bold mb-4">${chapterName}</h1>
+                    <p class="text-lg text-center mb-6" id="status-message">
+                        تم تحميل الأسئلة. اضغط على "ابدأ اللعبة" للمتابعة.
+                    </p>
+                    
+                    <div class="json-input-container w-full mt-8">
+                        <label for="json-file-input" class="block mb-2 text-white">تحميل أسئلة من ملف JSON لهذا الفصل:</label>
+                        <input type="file" id="json-file-input" accept=".json" class="w-full">
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4 mt-6">
+                        <button id="btn-start-game" class="btn-start" onclick="startGame()">ابدأ التحدي</button>
+                        <button class="btn-start bg-blue-600 hover:bg-blue-700" onclick="startTrueFalseGame()">صح أم خطأ</button>
+                        <button class="btn-start bg-purple-600 hover:bg-purple-700" onclick="showEncyclopedia()">موسوعة الأسئلة والأجوبة</button>
+                        <button class="btn-start bg-green-600 hover:bg-green-700" onclick="startPuzzleGame()">تركيب الكلمات</button>
+                        <button class="btn-start bg-yellow-600 hover:bg-yellow-700" onclick="startMillionaireGame()">من سيربح المليون</button>
+                    </div>
+                    
+                    <button class="btn-back mt-4 bg-gray-600 hover:bg-gray-700" onclick="showChapterSelection()">العودة إلى الفصول</button>
+                </div>
+            `;
+            app.className = `container`;
+            document.getElementById('json-file-input').addEventListener('change', handleJsonUpload);
+        };
+
+        window.showEncyclopedia = () => {
+            if (questions.silver.length === 0 && questions.gold.length === 0 && questions.diamond.length === 0) {
+                showMessageModal("لا توجد أسئلة لعرضها في الموسوعة. يرجى تحميل ملف JSON أولاً.");
+                return;
+            }
+            encyclopediaQuestions = [
+                ...questions.silver.map(q => ({ ...q, stage: 'silver' })),
+                ...questions.gold.map(q => ({ ...q, stage: 'gold' })),
+                ...questions.diamond.map(q => ({ ...q, stage: 'diamond' }))
+            ];
+            encyclopediaIndex = 0;
+            displayEncyclopediaQuestion();
+        };
+
+        const displayEncyclopediaQuestion = () => {
+            if (encyclopediaQuestions.length === 0) {
+                showMessageModal("لا توجد أسئلة في هذا الفصل.");
+                showChapterSelection();
+                return;
+            }
+            const q = encyclopediaQuestions[encyclopediaIndex];
+            const stageData = stages[q.stage];
+            app.innerHTML = `
+                <div class="flex flex-col items-center p-8 rounded-lg w-full">
+                    <h1 class="text-2xl font-bold mb-2 text-center">السؤال ${encyclopediaIndex + 1} من ${encyclopediaQuestions.length}</h1>
+                    <p class="text-lg text-gray-400 mb-4">${stageData.title}</p>
+                    <div class="p-6 rounded-lg shadow-md w-full bg-gray-800 text-right">
+                        <p class="text-xl font-semibold mb-4">${q.q}</p>
+                        <p class="text-lg font-medium text-green-400">الإجابة: <span class="text-white">${q.correct}</span></p>
+                    </div>
+                    <div class="flex justify-between w-full mt-6 space-x-4">
+                        <button id="prevBtn" class="btn-start bg-blue-600 hover:bg-blue-700" onclick="prevQuestion()">السابق</button>
+                        <button id="nextBtn" class="btn-start bg-blue-600 hover:bg-blue-700" onclick="nextQuestion()">التالي</button>
+                    </div>
+                    <button class="btn-back mt-6 bg-gray-600 hover:bg-gray-700" onclick="showChapterSelection()">العودة إلى الفصول</button>
+                </div>
+            `;
+            
+            document.getElementById('prevBtn').disabled = encyclopediaIndex === 0;
+            document.getElementById('nextBtn').disabled = encyclopediaIndex === encyclopediaQuestions.length - 1;
+        };
+
+        window.nextQuestion = () => {
+            if (encyclopediaIndex < encyclopediaQuestions.length - 1) {
+                encyclopediaIndex++;
+                displayEncyclopediaQuestion();
+            }
+        };
+
+        window.prevQuestion = () => {
+            if (encyclopediaIndex > 0) {
+                encyclopediaIndex--;
+                displayEncyclopediaQuestion();
+            }
+        };
+
+        const loadQuestionsForChapter = (chapterId) => {
+            const chapterData = defaultQuestions.find(c => c.id === chapterId);
+            if (chapterData) {
+                questions.silver = chapterData.silver;
+                questions.gold = chapterData.gold;
+                questions.diamond = chapterData.diamond;
+                const statusMessage = document.getElementById('status-message');
+                if (statusMessage) {
+                    statusMessage.textContent = 'تم تحميل الأسئلة الافتراضية للفصل.';
+                }
+            } else {
+                questions = { silver: [], gold: [], diamond: [] };
+                const statusMessage = document.getElementById('status-message');
+                if (statusMessage) {
+                    statusMessage.textContent = 'لا توجد أسئلة لهذا الفصل. يمكنك رفع أسئلة جديدة.';
+                }
+            }
+            
+            const localStorageKey = `questions_chapter_${chapterId}`;
+            const localQuestions = localStorage.getItem(localStorageKey);
+            
+            if (localQuestions) {
+                try {
+                    questions = JSON.parse(localQuestions);
+                    const statusMessage = document.getElementById('status-message');
+                    if (statusMessage) {
+                        statusMessage.textContent = 'تم تحميل الأسئلة من الذاكرة المحلية بنجاح.';
+                    }
+                } catch (e) {
+                    console.error("Error parsing localStorage data, using default questions.", e);
+                    localStorage.removeItem(localStorageKey);
+                    questions = defaultQuestions.find(c => c.id === chapterId);
+                    const statusMessage = document.getElementById('status-message');
+                    if (statusMessage) {
+                        statusMessage.textContent = 'حدث خطأ في تحميل الأسئلة. سيتم استخدام الأسئلة الافتراضية.';
+                    }
+                }
+            }
+        };
+
+        window.handleJsonUpload = (event) => {
+            const file = event.target.files[0];
+            if (!file) {
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const json = JSON.parse(e.target.result);
+                    if (!json.silver || !json.gold || !json.diamond) {
+                        showMessageModal('الملف غير صالح. يرجى التأكد من أنه يحتوي على مراحل "silver", "gold", و"diamond".');
+                        return;
+                    }
+                    
+                    questions.silver = json.silver;
+                    questions.gold = json.gold;
+                    questions.diamond = json.diamond;
+                    const localStorageKey = `questions_chapter_${currentChapterId || 'new'}`;
+                    localStorage.setItem(localStorageKey, JSON.stringify(questions));
+                    showMessageModal('تم تحميل الأسئلة وحفظها في جهازك بنجاح!');
+                    
+                    if (currentChapterId) {
+                        selectChapter(currentChapterId);
+                    }
+                } catch (error) {
+                    showMessageModal('حدث خطأ في قراءة ملف JSON. يرجى التأكد من أن التنسيق صحيح.');
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.startMillionaireGame = () => {
+            if (!currentChapterId) {
+                showMessageModal("الرجاء اختيار فصل أولاً!");
+                return;
+            }
+            const allQuestions = [
+                ...questions.silver.map(q => ({ ...q, stage: 'silver' })),
+                ...questions.gold.map(q => ({ ...q, stage: 'gold' })),
+                ...questions.diamond.map(q => ({ ...q, stage: 'diamond' }))
+            ];
+            
+            if (allQuestions.length < 15) {
+                showMessageModal("يجب أن يحتوي الفصل على 15 سؤالاً على الأقل لبدء هذه المسابقة.");
+                return;
+            }
+
+            millionaireQuestions = shuffleArray(allQuestions).slice(0, 15);
+            millionaireQuestionIndex = 0;
+            millionaireCurrentAmount = 0;
+            safeAmount = 0;
+            used5050 = false;
+            usedCallFriend = false;
+            usedAudience = false;
+            isQuestionLocked = false;
+            displayMillionaireQuestion();
+        };
+
+        const displayMillionaireQuestion = () => {
+            if (millionaireQuestionIndex >= millionaireQuestions.length) {
+                endMillionaireGame("win");
+                return;
+            }
+            
+            const questionData = millionaireQuestions[millionaireQuestionIndex];
+            const shuffledOptions = shuffleArray([...questionData.options]);
+            const questionNumber = millionaireQuestionIndex + 1;
+            millionaireCurrentAmount = parseInt(millionaireAmounts[millionaireQuestionIndex].replace(/,/g, ''));
+
+            app.innerHTML = `
+                <div class="millionaire-container flex-grow flex flex-col justify-between">
+                    <div class="flex justify-between items-center w-full mb-4">
+                        <div class="flex gap-4">
+                            <button id="help5050" class="millionaire-help-icon text-white ${used5050 ? 'used' : ''}">50:50</button>
+                            <button id="helpCall" class="millionaire-help-icon text-white ${usedCallFriend ? 'used' : ''}"><i class="fas fa-phone"></i></button>
+                            <button id="helpAudience" class="millionaire-help-icon text-white ${usedAudience ? 'used' : ''}"><i class="fas fa-users"></i></button>
+                        </div>
+                        <ul class="millionaire-level-list">
+                            ${millionaireAmounts.reverse().map((amount, index) => {
+                                const level = 15 - index;
+                                let className = '';
+                                if (questionNumber === level) className = 'bg-yellow-400 text-black font-bold';
+                                if (level === 5 || level === 10 || level === 15) className += ' border-b-2 border-white';
+                                return `<li class="${className}">${level}. ${amount}</li>`;
+                            }).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="millionaire-question-box">${questionData.q}</div>
+
+                    <div class="millionaire-options grid grid-cols-2 gap-4">
+                        ${shuffledOptions.map((option, index) => `
+                            <button id="option${index}" class="millionaire-option-btn text-white" data-answer="${option}">${option}</button>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <button id="withdrawBtn" class="btn-back bg-gray-600 hover:bg-gray-700">انسحاب</button>
+                        <button class="btn-back mt-6 bg-gray-600 hover:bg-gray-700" onclick="showChapterSelection()">العودة إلى الفصول</button>
+                    </div>
+                </div>
+            `;
+            
+            const withdrawBtn = document.getElementById('withdrawBtn');
+            const optionBtns = document.querySelectorAll('.millionaire-option-btn');
+
+            withdrawBtn.onclick = () => {
+                const finalAmount = millionaireQuestionIndex > 0 ? millionaireAmounts[millionaireQuestionIndex - 1] : "0";
+                endMillionaireGame("withdraw", finalAmount);
+            };
+
+            optionBtns.forEach(btn => {
+                btn.onclick = () => {
+                    handleMillionaireAnswer(btn.dataset.answer, questionData);
+                };
+            });
+            
+            // Help buttons
+            document.getElementById('help5050').onclick = use5050;
+            document.getElementById('helpCall').onclick = useCallFriend;
+            document.getElementById('helpAudience').onclick = useAudience;
+        };
+
+        const handleMillionaireAnswer = (userAnswer, questionData) => {
+            const isCorrect = userAnswer === questionData.correct;
+            const buttons = document.querySelectorAll('.millionaire-option-btn');
+            
+            buttons.forEach(button => {
+                button.disabled = true;
+                if (button.dataset.answer === questionData.correct) {
+                    button.classList.add('correct');
+                } else if (button.dataset.answer === userAnswer) {
+                    button.classList.add('incorrect');
+                }
+            });
+
+            if (isCorrect) {
+                playSound(soundCorrect);
+                if (millionaireQuestionIndex === 4 || millionaireQuestionIndex === 9 || millionaireQuestionIndex === 14) {
+                    safeAmount = millionaireAmounts[millionaireQuestionIndex];
+                }
+                setTimeout(() => {
+                    millionaireQuestionIndex++;
+                    displayMillionaireQuestion();
+                }, 2000);
+            } else {
+                playSound(soundIncorrect);
+                endMillionaireGame("lose");
+            }
+        };
+
+        const endMillionaireGame = (result, finalAmount = 0) => {
+            let message = "";
+            if (result === "win") {
+                message = "تهانينا! لقد ربحت مليون دولار!";
+            } else if (result === "lose") {
+                message = `للأسف، إجابتك خاطئة. المبلغ الذي حصلت عليه هو ${safeAmount} دولار.`;
+            } else if (result === "withdraw") {
+                message = `لقد انسحبت. مبلغك النهائي هو ${finalAmount} دولار.`;
+            }
+
+            app.innerHTML = `
+                <div class="flex flex-col items-center p-8 bg-gray-800 rounded-lg text-center">
+                    <div class="stage-title">نهاية اللعبة</div>
+                    <p class="text-xl mt-4">${message}</p>
+                    <button class="btn-restart mt-6" onclick="showChapterSelection()">العب مرة أخرى</button>
+                </div>
+            `;
+        };
+
+        const use5050 = () => {
+            if (used5050) return;
+            used5050 = true;
+            document.getElementById('help5050').classList.add('used');
+            
+            const questionData = millionaireQuestions[millionaireQuestionIndex];
+            const options = Array.from(document.querySelectorAll('.millionaire-option-btn'));
+            const correctOption = options.find(btn => btn.dataset.answer === questionData.correct);
+            const incorrectOptions = options.filter(btn => btn.dataset.answer !== questionData.correct);
+            
+            shuffleArray(incorrectOptions);
+            incorrectOptions[0].style.opacity = '0';
+            incorrectOptions[1].style.opacity = '0';
+        };
+
+        const useCallFriend = () => {
+            if (usedCallFriend) return;
+            usedCallFriend = true;
+            document.getElementById('helpCall').classList.add('used');
+            
+            const questionData = millionaireQuestions[millionaireQuestionIndex];
+            const options = shuffleArray([...questionData.options]);
+            const correctOption = questionData.correct;
+            
+            const isCorrectGuess = Math.random() < 0.5;
+            let friendGuess;
+            if (isCorrectGuess) {
+                friendGuess = correctOption;
+            } else {
+                const wrongOptions = options.filter(opt => opt !== correctOption);
+                friendGuess = wrongOptions[Math.floor(Math.random() * wrongOptions.length)];
+            }
+            
+            lifelineTitle.textContent = "الاتصال بصديق";
+            lifelineBody.innerHTML = `
+                <p>صديقك يقول: "أعتقد أن الإجابة الصحيحة هي: **${friendGuess}**."</p>
+                <p class="mt-2 text-sm text-gray-400">ملاحظة: الصديق قد لا يكون متأكداً بنسبة 100%.</p>
+            `;
+            lifelineModal.style.display = "block";
+        };
+
+        const useAudience = () => {
+            if (usedAudience) return;
+            usedAudience = true;
+            document.getElementById('helpAudience').classList.add('used');
+            
+            const questionData = millionaireQuestions[millionaireQuestionIndex];
+            const options = [...questionData.options];
+            const correctOption = questionData.correct;
+            
+            let correctPercentage = 75;
+            if (Math.random() > 0.5) { // 50% chance to have a less helpful audience
+                correctPercentage = Math.floor(Math.random() * 20) + 40; // 40-60%
+            }
+            
+            const total = 100;
+            var remaining = total - correctPercentage;
+            let percentages = {};
+            
+            options.forEach(opt => {
+                if (opt === correctOption) {
+                    percentages[opt] = correctPercentage;
+                } else {
+                    var randomRemaining = Math.floor(Math.random() * remaining);
+                    percentages[opt] = randomRemaining;
+                    remaining -= randomRemaining;
+                }
+            });
+            
+            // Distribute remaining percentage to other options
+            const otherOptions = options.filter(opt => opt !== correctOption);
+            if (otherOptions.length > 0) {
+                percentages[otherOptions[0]] += remaining;
+            }
+
+            let chartHTML = '<ul class="text-right">';
+            options.forEach(opt => {
+                chartHTML += `
+                    <li class="mb-2">
+                        <span class="font-bold">${opt}:</span>
+                        <div class="h-4 bg-blue-500 rounded-md" style="width: ${percentages[opt]}%;"></div>
+                        <span class="text-sm">${percentages[opt]}%</span>
+                    </li>
+                `;
+            });
+            chartHTML += '</ul>';
+            
+            lifelineTitle.textContent = "رأي الجمهور";
+            lifelineBody.innerHTML = chartHTML;
+            lifelineModal.style.display = "block";
+        };
+        
+        showChapterSelection();
+    });
+</script>
+</body>
+</html>
